@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bi2rujwod50k1"]
+
+[ext_resource type="Texture2D" uid="uid://6xv8w5u0o0k5" path="res://assets/Pixel Art Tavernkeeper Sprite Sheet.png" id="1_kcfr1"]
+[ext_resource type="Script" uid="uid://dvwoapbd1adm0" path="res://scripts/travern_keeper.gd" id="1_wiken"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiken"]
+atlas = ExtResource("1_kcfr1")
+region = Rect2(0, 0, 192, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jacem"]
+atlas = ExtResource("1_kcfr1")
+region = Rect2(192, 0, 192, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0uyg"]
+atlas = ExtResource("1_kcfr1")
+region = Rect2(384, 0, 192, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jifta"]
+atlas = ExtResource("1_kcfr1")
+region = Rect2(576, 0, 192, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lauw6"]
+atlas = ExtResource("1_kcfr1")
+region = Rect2(768, 0, 192, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1u5y"]
+atlas = ExtResource("1_kcfr1")
+region = Rect2(960, 0, 192, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eyyry"]
+atlas = ExtResource("1_kcfr1")
+region = Rect2(1152, 0, 192, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hafqy"]
+atlas = ExtResource("1_kcfr1")
+region = Rect2(1344, 0, 192, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiken")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jacem")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0uyg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jifta")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lauw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1u5y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eyyry")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hafqy")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(109.5, 187)
+
+[node name="TravernKeeper" type="CharacterBody2D" unique_id=1839968066]
+script = ExtResource("1_wiken")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1665196088]
+position = Vector2(207, 162)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+animation = &"idle"
+frame_progress = 0.13385266
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=122655670]
+position = Vector2(210.25, 150.5)
+shape = SubResource("RectangleShape2D_xrivr")
