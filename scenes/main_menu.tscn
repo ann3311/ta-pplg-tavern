@@ -70,3 +70,4 @@ stretch_mode = 6
 
 [connection signal="pressed" from="StoryButton" to="." method="_on_story_button_pressed"]
 [connection signal="pressed" from="AboutButton" to="." method="_on_about_button_pressed"]
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]
