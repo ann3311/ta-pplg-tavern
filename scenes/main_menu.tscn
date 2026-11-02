@@ -69,3 +69,4 @@ texture_normal = ExtResource("5_oa1go")
 stretch_mode = 6
 
 [connection signal="pressed" from="StoryButton" to="." method="_on_story_button_pressed"]
+[connection signal="pressed" from="AboutButton" to="." method="_on_about_button_pressed"]
