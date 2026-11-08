@@ -64,7 +64,7 @@ func _setup_text():
 	story_text.position = Vector2(30, 55)
 	story_text.size = Vector2(440, 90)
 
-	story_text.text = "In a magical world where numbers and codes bring everything to life, there stands a little tavern known as the Tavern of Numbers. A place filled with magic, mysterious machines, and wonderful adventures."
+	story_text.text = "Di sebuah dunia ajaib, tempat angka dan kode dapat menghidupkan segala sesuatu, berdirilah sebuah kedai kecil yang dikenal sebagai Kedai Angka (Tavern of Numbers). Sebuah tempat yang dipenuhi keajaiban, mesin-mesin misterius, dan petualangan yang luar biasa."
 
 	story_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	story_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -123,7 +123,7 @@ func _on_next_button_pressed():
 
 		story_title.text = "THE BROKEN SYSTEM"
 
-		story_text.text = "One day, a terrible incident occurred. The tavern's magical system suddenly malfunctioned. The potion machine stopped working, the merchant's vault became locked, and chaos began to spread throughout the tavern. Someone must find a way to fix it..."
+		story_text.text = "Suatu hari, sebuah kejadian mengerikan terjadi. Sistem sihir di kedai tiba-tiba mengalami kerusakan. Mesin pembuat ramuan berhenti bekerja, brankas pedagang terkunci, dan kekacauan menyebar ke kedai. Seseorang harus menemukan cara memperbaikinya..."
 
 		next_button.text = "START ADVENTURE"
 

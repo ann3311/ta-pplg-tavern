@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://diufpobfa0nh6" path="res://scripts/main_menu.gd" id="1_rtw2f"]
 [ext_resource type="Texture2D" uid="uid://d27gv7dcfjc4s" path="res://assets/button_story.png" id="2_ekxnf"]
-[ext_resource type="Texture2D" uid="uid://dygefk3nj501j" path="res://assets/Tavern_Bg.png" id="2_rtw2f"]
+[ext_resource type="Texture2D" uid="uid://3ebkr5gvyg7n" path="res://assets/Bg_Tavern Of Number_Fix.png" id="2_rtw2f"]
 [ext_resource type="Texture2D" uid="uid://qn1b6jlqd5vm" path="res://assets/button_play.png" id="3_8ln24"]
 [ext_resource type="Texture2D" uid="uid://dh8k37x47uo18" path="res://assets/button_about.png" id="4_rtw2f"]
 [ext_resource type="Texture2D" uid="uid://dkkcp3pih5rta" path="res://assets/button_exit.png" id="5_oa1go"]
@@ -69,3 +69,6 @@ texture_normal = ExtResource("5_oa1go")
 stretch_mode = 6
 
 [connection signal="pressed" from="StoryButton" to="." method="_on_story_button_pressed"]
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="AboutButton" to="." method="_on_about_button_pressed"]
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]
