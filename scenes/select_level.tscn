@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://ciijx2glq12ce"]
+
+[ext_resource type="Script" uid="uid://bxdvfpxsg4v8l" path="res://scripts/select_level.gd" id="1_dyvjb"]
+[ext_resource type="Texture2D" uid="uid://bfwc3frho7ecb" path="res://assets/about.png" id="1_nbi75"]
+[ext_resource type="FontFile" uid="uid://bdkggp3nixh05" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_ko5yx"]
+[ext_resource type="Texture2D" uid="uid://b27ev1fuinkpa" path="res://assets/easy.png" id="3_3dpjd"]
+[ext_resource type="Texture2D" uid="uid://m3fx6q8hvkon" path="res://assets/Pixel-Art Difficulty Selection Cards.png" id="4_4m33b"]
+[ext_resource type="Texture2D" uid="uid://bhaphoc2kxgo0" path="res://assets/hardlock.png" id="5_dyvjb"]
+[ext_resource type="Texture2D" uid="uid://cyeqspamjvux5" path="res://assets/button_back.png" id="7_k24fu"]
+[ext_resource type="Texture2D" uid="uid://ckjwgt8bthj8q" path="res://assets/pop up.png" id="8_afw84"]
+[ext_resource type="Texture2D" uid="uid://t13nvei8hgyv" path="res://assets/buttton_next.png" id="9_uf8k0"]
+
+[node name="SelectLevel" type="Control" unique_id=205591463]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dyvjb")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1934400264]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_nbi75")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="about_us_label" type="Label" parent="." unique_id=1745087080]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -93.0
+offset_top = 59.0
+offset_right = 91.0
+offset_bottom = 78.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.17210896, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.9997275, 1.0036627, 0.9997275, 1)
+theme_override_fonts/font = ExtResource("2_ko5yx")
+theme_override_font_sizes/font_size = 16
+text = "SELECT LEVEL"
+
+[node name="Easy" type="TextureRect" parent="." unique_id=1236858593]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 127.0
+offset_right = 253.0
+offset_bottom = 237.54445
+mouse_filter = 0
+texture = ExtResource("3_3dpjd")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Medium" type="TextureRect" parent="." unique_id=510556105]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 131.0
+offset_right = 359.0
+offset_bottom = 244.35522
+texture = ExtResource("4_4m33b")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Hard" type="TextureRect" parent="." unique_id=280881170]
+layout_mode = 0
+offset_left = 387.0
+offset_top = 123.0
+offset_right = 484.0
+offset_bottom = 246.54445
+texture = ExtResource("5_dyvjb")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Back" type="TextureButton" parent="." unique_id=251778826]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0078125
+anchor_top = 0.022222223
+anchor_right = 0.0078125
+anchor_bottom = 0.022222223
+offset_left = -48.0
+offset_top = -6.0
+offset_right = 169.17162
+offset_bottom = 64.0
+texture_normal = ExtResource("7_k24fu")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Pop Up" type="Control" parent="." unique_id=1694980613]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PopupBackground" type="TextureRect" parent="Pop Up" unique_id=1654413071]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 48.0
+offset_right = 503.5618
+offset_bottom = 295.0
+mouse_filter = 0
+texture = ExtResource("8_afw84")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SynopsisPage" type="Control" parent="Pop Up" unique_id=1977828641]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NextButton" type="TextureButton" parent="Pop Up/SynopsisPage" unique_id=659082200]
+layout_mode = 0
+offset_left = 382.0
+offset_top = 296.0
+offset_right = 490.0
+offset_bottom = 331.0
+texture_normal = ExtResource("9_uf8k0")
+ignore_texture_size = true
+stretch_mode = 6
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
