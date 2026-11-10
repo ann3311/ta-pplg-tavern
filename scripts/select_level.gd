@@ -1,6 +1,8 @@
 extends Control
 
 @onready var easy = $Easy
+@onready var popup = $"Pop Up"
+@onready var next_button = $"Pop Up/SynopsisPage/NextButton"
 
 var hover_tween: Tween
 
@@ -45,3 +47,14 @@ func _on_easy_exit():
 
 func _on_back_pressed():
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+
+func _on_easy_pressed():
+	popup.show()
+
+func _on_next_button_pressed():
+	get_tree().change_scene_to_file("res://scenes/level_1.tscn")
+
+func _on_easy_gui_input(event: InputEvent):
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			popup.show()
