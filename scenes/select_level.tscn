@@ -94,6 +94,7 @@ ignore_texture_size = true
 stretch_mode = 0
 
 [node name="Pop Up" type="Control" parent="." unique_id=1694980613]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -124,4 +125,20 @@ texture_normal = ExtResource("9_uf8k0")
 ignore_texture_size = true
 stretch_mode = 6
 
+[node name="RichTextLabel" type="RichTextLabel" parent="Pop Up/SynopsisPage" unique_id=402052114]
+layout_mode = 0
+offset_left = 197.0
+offset_top = 107.0
+offset_right = 460.0
+offset_bottom = 272.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 12
+text = "Welcome to the Potion Bar!
+The potion machines have mysteriously stopped working. Your mission is to repair all four machines by solving basic arithmetic challenges.
+Complete each challenge to reactivate the potion machines and restore the bar!
+Difficulty: Easy
+Challenges: 4 Checkpoints"
+
+[connection signal="gui_input" from="Easy" to="." method="_on_easy_gui_input"]
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Pop Up/SynopsisPage/NextButton" to="." method="_on_next_button_pressed"]

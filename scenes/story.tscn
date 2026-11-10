@@ -13292,7 +13292,7 @@ sources/0 = SubResource("TileSetAtlasSource_of347")
 [sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
 radius = 36.674244
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d52np"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q8x5h"]
 texture = ExtResource("2_md1pp")
 13:0/0 = 0
 14:0/0 = 0
@@ -17833,7 +17833,7 @@ texture = ExtResource("2_md1pp")
 44:77/0 = 0
 45:77/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2tlxm"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_46kfa"]
 texture = ExtResource("3_wq8l7")
 0:2/0 = 0
 1:2/0 = 0
@@ -19663,7 +19663,7 @@ texture = ExtResource("3_wq8l7")
 60:60/0 = 0
 61:60/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yrqcj"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l2ljf"]
 texture = ExtResource("1_lcs0l")
 92:0/0 = 0
 93:0/0 = 0
@@ -26187,9 +26187,9 @@ texture = ExtResource("1_lcs0l")
 
 [sub_resource type="TileSet" id="TileSet_b1lj4"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_d52np")
-sources/1 = SubResource("TileSetAtlasSource_2tlxm")
-sources/2 = SubResource("TileSetAtlasSource_yrqcj")
+sources/0 = SubResource("TileSetAtlasSource_q8x5h")
+sources/1 = SubResource("TileSetAtlasSource_46kfa")
+sources/2 = SubResource("TileSetAtlasSource_l2ljf")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_he5lq"]
 texture = ExtResource("1_lcs0l")
