@@ -34,21 +34,21 @@ var questions = [
 	},
 	{
 		"title": "2. Lengkapi Operator (Isian)",
-		"code": "int a = 15;\nint b = 5;\n\ncout << a ___ b;",
+		"code": "int a = 15;\nint b = 5;\ncout << a ___ b;",
 		"question": "Output yang diinginkan adalah 3.\nTuliskan operator yang tepat!",
 		"type": "input",
 		"correct": "/"
 	},
 	{
 		"title": "3. Isi Output (Jawaban Angka)",
-		"code": "int x = 6;\nint y = 4;\nint z = 2;\n\ncout << x * y - z;",
+		"code": "int x = 6;\nint y = 4;\nint z = 2;\ncout << x * y - z;",
 		"question": "Tuliskan hasil output program tersebut!",
 		"type": "input",
 		"correct": "22"
 	},
 	{
 		"title": "4. Benar atau Salah?",
-		"code": "int a = 8;\nint b = 2;\n\ncout << a / b + 3;",
+		"code": "int a = 8;\nint b = 2;\ncout << a / b + 3;",
 		"question": "\"Output dari program tersebut adalah 7.\"\nApakah pernyataan tersebut benar atau salah?",
 		"type": "true_false",
 		"correct": "Benar"
@@ -133,7 +133,7 @@ func submit_answer():
 		show_success()
 	else:
 		print("JAWABAN SALAH!")
-		question_label.text = q["title"] + "\n\n" + q["question"] + "\n\nJawaban belum tepat, coba lagi!"
+		question_label.text = q["title"] + "\n" + q["question"] + "\nJawaban belum tepat, coba lagi!"
 
 
 # TAMPILAN JIKA JAWABAN BENAR

@@ -26426,9 +26426,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 140.0
-offset_top = 90.0
+offset_top = 100.0
 offset_right = -130.0
-offset_bottom = -55.0
+offset_bottom = -45.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -26482,9 +26482,11 @@ layout_mode = 2
 
 [node name="ButtonTrue" type="Button" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer/TrueFalseContainer" unique_id=1622947016]
 layout_mode = 2
+text = "True"
 
 [node name="ButtonFalse" type="Button" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer/TrueFalseContainer" unique_id=819744004]
 layout_mode = 2
+text = "False"
 
 [node name="NextButton" type="Button" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer" unique_id=1588890243]
 layout_mode = 2
