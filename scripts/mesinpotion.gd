@@ -63,6 +63,15 @@ func aktifkan_mesin():
 	mesin.play("activate")
 
 	print("MESIN BERHASIL DIAKTIFKAN!")
+	
+	# Beritahu Level1 bahwa mesin sudah aktif
+	var level = get_tree().current_scene
+	
+	if level.has_method("register_machine_activated"):
+		level.register_machine_activated()
+		
+	print("MESIN BERHASIL DIAKTIFKAN!")
+
 
 
 # CEGAH MESIN DIPANGGIL LAGI
