@@ -266,3 +266,5 @@ frame_progress = 0.6760917
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1681420322]
 position = Vector2(148.5, 57)
 shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="AttackPoint" type="Marker2D" parent="." unique_id=34706764 groups=["player"]]
