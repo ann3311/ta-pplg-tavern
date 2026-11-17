@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://d2oecca63vsx6"]
+
+[ext_resource type="Texture2D" uid="uid://b0c5e71brf0kw" path="res://assets/slime_purple.png" id="1_ufpnh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_df8oa"]
+atlas = ExtResource("1_ufpnh")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cfn3a"]
+atlas = ExtResource("1_ufpnh")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1iq3"]
+atlas = ExtResource("1_ufpnh")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xewf"]
+atlas = ExtResource("1_ufpnh")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_worlq"]
+atlas = ExtResource("1_ufpnh")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrt21"]
+atlas = ExtResource("1_ufpnh")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0i0ki"]
+atlas = ExtResource("1_ufpnh")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itb8n"]
+atlas = ExtResource("1_ufpnh")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ql73s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_df8oa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfn3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1iq3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3xewf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_worlq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rrt21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0i0ki")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_itb8n")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1359925642 groups=["enemy"]]
+collision_layer = 4
+collision_mask = 7
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=176268346]
+position = Vector2(19, 15)
+sprite_frames = SubResource("SpriteFrames_ql73s")
+autoplay = "default"
+frame_progress = 0.5903074
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=699158214]
+polygon = PackedVector2Array(12, 26, 12, 23, 13, 23, 13, 22, 14, 22, 14, 14, 14, 13, 23, 13, 24, 13, 24, 22, 25, 22, 25, 23, 26, 23, 26, 27, 12, 27)

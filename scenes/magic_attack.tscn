@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://b6svrfi7n51k0"]
+
+[ext_resource type="Script" uid="uid://csrcwnhplmhx7" path="res://scripts/magic_attack.gd" id="1_fa2u4"]
+[ext_resource type="Texture2D" uid="uid://c11qvwfl7o3ae" path="res://assets/Water Spell/PNG/Water Spell_Frame_01.png" id="2_abq6t"]
+[ext_resource type="Texture2D" uid="uid://ca7n6xtvo5xwv" path="res://assets/Water Spell/PNG/Water Spell_Frame_02.png" id="3_h20nu"]
+[ext_resource type="Texture2D" uid="uid://dpihr7nbjkhho" path="res://assets/Water Spell/PNG/Water Spell_Frame_03.png" id="4_6g860"]
+[ext_resource type="Texture2D" uid="uid://ry05ehbwipdj" path="res://assets/Water Spell/PNG/Water Spell_Frame_04.png" id="5_b1pl6"]
+[ext_resource type="Texture2D" uid="uid://d4j6jaew2xvlx" path="res://assets/Water Spell/PNG/Water Spell_Frame_05.png" id="6_mf3qv"]
+[ext_resource type="Texture2D" uid="uid://dyxcroxms5r63" path="res://assets/Water Spell/PNG/Water Spell_Frame_06.png" id="7_jr2oo"]
+[ext_resource type="Texture2D" uid="uid://dqtgeqboednh8" path="res://assets/Water Spell/PNG/Water Spell_Frame_07.png" id="8_j2s0t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jy63a"]
+atlas = ExtResource("2_abq6t")
+region = Rect2(0, 0, 640, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytlg3"]
+atlas = ExtResource("3_h20nu")
+region = Rect2(0, 0, 640, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cyyd7"]
+atlas = ExtResource("4_6g860")
+region = Rect2(0, 0, 640, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sk8m0"]
+atlas = ExtResource("5_b1pl6")
+region = Rect2(0, 0, 640, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_letpo"]
+atlas = ExtResource("6_mf3qv")
+region = Rect2(0, 0, 640, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gp1sw"]
+atlas = ExtResource("7_jr2oo")
+region = Rect2(0, 0, 640, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlm34"]
+atlas = ExtResource("8_j2s0t")
+region = Rect2(0, 0, 640, 360)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ql73s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jy63a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytlg3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cyyd7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sk8m0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_letpo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gp1sw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xlm34")
+}],
+"loop": 1,
+"name": &"flight",
+"speed": 15.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ql73s"]
+radius = 6.0
+
+[node name="MagicAttack" type="Area2D" unique_id=1812388420]
+collision_mask = 4
+script = ExtResource("1_fa2u4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1769715249]
+rotation = 3.1415927
+scale = Vector2(0.04444444, 0.04444444)
+sprite_frames = SubResource("SpriteFrames_ql73s")
+animation = &"flight"
+autoplay = "flight"
+frame_progress = 0.43933156
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=639688674]
+position = Vector2(6, 0)
+shape = SubResource("CircleShape2D_ql73s")
