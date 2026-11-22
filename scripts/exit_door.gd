@@ -1,4 +1,3 @@
-
 extends Area2D
 
 @onready var exit_prompt: Label = $ExitPrompt

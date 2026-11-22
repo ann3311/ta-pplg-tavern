@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://c55o7ncyhmdfb"]
+
+[ext_resource type="Texture2D" uid="uid://dli3bhrr5liij" path="res://assets/Pixel Tech Adventurer Sprite Sheet.png" id="2_qcjqi"]
+[ext_resource type="Texture2D" uid="uid://cwqnirad4ubqy" path="res://assets/Gold Coin (3).png" id="3_s25gh"]
+[ext_resource type="FontFile" uid="uid://dalxqwh4plbn" path="res://assets/fonts/PixelOperator8.ttf" id="4_ujnyd"]
+
+[sub_resource type="GDScript" id="GDScript_er5qu"]
+script/source = "
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrivr"]
+atlas = ExtResource("2_qcjqi")
+region = Rect2(32, 0, 128, 160)
+
+[node name="PlayerHud" type="CanvasLayer" unique_id=1126313705]
+script = SubResource("GDScript_er5qu")
+
+[node name="Root" type="Control" parent="." unique_id=1368718751]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 290.0
+offset_bottom = 90.0
+
+[node name="Avatar" type="TextureRect" parent="Root" unique_id=1710759925]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -1.0
+offset_right = 55.0
+offset_bottom = 56.5
+texture = SubResource("AtlasTexture_xrivr")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Hearts" type="HBoxContainer" parent="Root" unique_id=1492682025]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 12.0
+offset_right = 162.0
+offset_bottom = 37.0
+scale = Vector2(0.5, 0.5)
+theme_override_constants/separation = -7
+
+[node name="Heart2" type="TextureRect" parent="Root/Hearts" unique_id=1588964357]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+texture = ExtResource("3_s25gh")
+expand_mode = 1
+
+[node name="Heart1" type="TextureRect" parent="Root/Hearts" unique_id=373698399]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+texture = ExtResource("3_s25gh")
+expand_mode = 1
+
+[node name="Heart3" type="TextureRect" parent="Root/Hearts" unique_id=1096344867]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+texture = ExtResource("3_s25gh")
+expand_mode = 1
+
+[node name="EnergyTitle" type="Label" parent="Root" unique_id=345139752]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 29.0
+offset_right = 125.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 21
+theme_override_constants/shadow_offset_y = 19
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("4_ujnyd")
+theme_override_font_sizes/font_size = 8
+text = "Energy"
+
+[node name="EnergyBar" type="ProgressBar" parent="Root" unique_id=955733417]
+modulate = Color(0.1584, 0.18245332, 0.88, 1)
+layout_mode = 0
+offset_left = 62.0
+offset_top = 43.0
+offset_right = 192.0
+offset_bottom = 70.0
+scale = Vector2(0.5, 0.5)
+step = 1.0
+value = 100.0
+show_percentage = false
