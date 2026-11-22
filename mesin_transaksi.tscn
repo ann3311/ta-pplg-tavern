@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://tuty778e3ejx"]
+
+[ext_resource type="Texture2D" uid="uid://bbnil7k23vkd4" path="res://assets/Pixel-Art Checkout Terminal Animation Sheet.png" id="1_1oeaf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81887"]
+atlas = ExtResource("1_1oeaf")
+region = Rect2(0, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmjeg"]
+atlas = ExtResource("1_1oeaf")
+region = Rect2(384, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_saa6p"]
+atlas = ExtResource("1_1oeaf")
+region = Rect2(768, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mkku8"]
+atlas = ExtResource("1_1oeaf")
+region = Rect2(1152, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvbua"]
+atlas = ExtResource("1_1oeaf")
+region = Rect2(0, 512, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_guie0"]
+atlas = ExtResource("1_1oeaf")
+region = Rect2(384, 512, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmg6l"]
+atlas = ExtResource("1_1oeaf")
+region = Rect2(768, 512, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0hi7"]
+atlas = ExtResource("1_1oeaf")
+region = Rect2(1152, 512, 384, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_81887")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tmjeg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_saa6p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mkku8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bvbua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_guie0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tmg6l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0hi7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="MesinTransaksi" type="CharacterBody2D" unique_id=1915726969]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=566395774]
+position = Vector2(75, 76.999985)
+scale = Vector2(0.14583333, 0.14583334)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+frame = 6
+frame_progress = 0.44806677
