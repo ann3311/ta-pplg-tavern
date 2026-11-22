@@ -1,8 +1,7 @@
-
 extends Control
 
 @onready var question_label = $MarginContainer/VBoxContainer/QuestionLabel
-@onready var code_label = $MarginContainer/VBoxContainer/CodeLabel
+@onready var code_label = $MarginContainer/VBoxContainer/CodeLabel # Pastikan ini RichTextLabel
 
 @onready var answer_container = $MarginContainer/VBoxContainer/AnswerContainer
 @onready var answer_a = $MarginContainer/VBoxContainer/AnswerContainer/AnswerA
@@ -16,16 +15,17 @@ extends Control
 @onready var button_false = $MarginContainer/VBoxContainer/TrueFalseContainer/ButtonFalse
 @onready var next_button = $MarginContainer/VBoxContainer/NextButton
 
+@onready var feedback_label: Label = $Control/FeedbackLabel 
+
 var current_question = 0
 var selected_answer = ""
 var score = 0
-
 var current_machine: Area2D = null
 var awaiting_close = false
 
 var questions = [
 	{
-		"title": "1. Tebak Output (Pilihan Ganda)",
+		"title": "Tebak Output",
 		"code": "int a = 10;\nint b = 3;\ncout << a % b + 5;",
 		"question": "Berapakah output program tersebut?",
 		"type": "multiple",
@@ -33,21 +33,21 @@ var questions = [
 		"correct": "A. 6"
 	},
 	{
-		"title": "2. Lengkapi Operator (Isian)",
+		"title": "Lengkapi Operator",
 		"code": "int a = 15;\nint b = 5;\ncout << a ___ b;",
 		"question": "Output yang diinginkan adalah 3.\nTuliskan operator yang tepat!",
 		"type": "input",
 		"correct": "/"
 	},
 	{
-		"title": "3. Isi Output (Jawaban Angka)",
+		"title": "Isi Output",
 		"code": "int x = 6;\nint y = 4;\nint z = 2;\ncout << x * y - z;",
 		"question": "Tuliskan hasil output program tersebut!",
 		"type": "input",
 		"correct": "22"
 	},
 	{
-		"title": "4. Benar atau Salah?",
+		"title": "Benar atau Salah?",
 		"code": "int a = 8;\nint b = 2;\ncout << a / b + 3;",
 		"question": "\"Output dari program tersebut adalah 7.\"\nApakah pernyataan tersebut benar atau salah?",
 		"type": "true_false",
@@ -55,37 +55,44 @@ var questions = [
 	}
 ]
 
-
 func _ready():
 	hide()
-
+	feedback_label.hide()
 	next_button.pressed.connect(_on_next_button_pressed)
-
 	answer_a.pressed.connect(func(): check_answer("A. 6"))
 	answer_b.pressed.connect(func(): check_answer("B. 7"))
 	answer_c.pressed.connect(func(): check_answer("C. 8"))
 	answer_d.pressed.connect(func(): check_answer("D. 9"))
-
 	button_true.pressed.connect(func(): check_answer("Benar"))
 	button_false.pressed.connect(func(): check_answer("Salah"))
+	#$CloseButton.pressed.connect(_on_close_button_pressed)
 
-
-# DIPANGGIL OLEH MESIN
 func show_question(question_index: int, machine: Area2D):
 	current_question = question_index
 	current_machine = machine
 	score = 0
 	awaiting_close = false
-
 	show_current_question()
 	show()
 
-
 func show_current_question():
 	var q = questions[current_question]
-
-	question_label.text = q["title"] + "\n" + q["question"]
-	code_label.text = q["code"]
+	feedback_label.hide() 
+	
+	# Warna teks soal jadi coklat gelap (#3E2723)
+	question_label.text = "[color=#3E2723][b]" + q["title"] + "[/b]\n" + q["question"] + "[/color]"
+	question_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER # Biar di tengah
+	
+	# Warna teks kode juga coklat gelap, dibikin miring
+	code_label.text = "[color=#3E2723][i]" + q["code"] + "[/i][/color]"
+	code_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	question_label.add_theme_font_size_override("font_size", 26) # Ukuran pas, gak terlalu gede
+	
+	# --- SETUP KODE (ITALIC & UKURAN SEDANG) ---
+	# Kita gunakan BBCode untuk Italic dan ganti warna biar beda
+	code_label.text = "[i][color=#5D4037]" + q["code"] + "[/color][/i]"
+	code_label.add_theme_font_size_override("normal_font_size", 20)
+	code_label.fit_content = true
 
 	answer_container.hide()
 	answer_input.hide()
@@ -98,50 +105,60 @@ func show_current_question():
 	match q["type"]:
 		"multiple":
 			answer_container.show()
-
 			answer_a.text = q["answers"][0]
 			answer_b.text = q["answers"][1]
 			answer_c.text = q["answers"][2]
 			answer_d.text = q["answers"][3]
-
 		"input":
 			answer_input.show()
 			next_button.show()
 			next_button.text = "Jawab"
-
 		"true_false":
 			true_false_container.show()
 
-
 func check_answer(answer):
-	if awaiting_close:
-		return
-
+	if awaiting_close: return
 	selected_answer = answer
 	submit_answer()
 
-
 func submit_answer():
 	var q = questions[current_question]
-
 	if q["type"] == "input":
 		selected_answer = answer_input.text.strip_edges()
 
 	if selected_answer.to_lower() == str(q["correct"]).to_lower():
-		score += 1
+		# --- JAWABAN BENAR ---
+		feedback_label.text = "JAWABAN BENAR!"
+		feedback_label.add_theme_color_override("font_color", Color("#4CAF50"))
+		feedback_label.show()
 		print("JAWABAN BENAR!")
+		
+		await get_tree().create_timer(1.0).timeout
 		show_success()
 	else:
+		# --- JAWABAN SALAH ---
+		feedback_label.text = "JAWABAN SALAH! COBA LAGI."
+		feedback_label.add_theme_color_override("font_color", Color("#FF5252"))
+		feedback_label.show()
 		print("JAWABAN SALAH!")
-		question_label.text = q["title"] + "\n" + q["question"] + "\nJawaban belum tepat, coba lagi!"
+		
+		if q["type"] == "input":
+			answer_input.clear()
+			answer_input.grab_focus()
 
-
-# TAMPILAN JIKA JAWABAN BENAR
 func show_success():
 	awaiting_close = true
+	feedback_label.hide()
 
-	question_label.text = "YAY! JAWABAN KAMU BENAR!"
-	code_label.text = "Mesin berhasil diaktifkan!"
+	# --- TAMPILAN SUKSES (DIKASIH WARNA COKLAT GELAP) ---
+	question_label.text = "[color=#3E2723][b]YAY! JAWABAN KAMU BENAR![/b][/color]"
+	question_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	question_label.add_theme_font_size_override("normal_font_size", 32)
+	
+	# Teks ini pakai font Courier (CodeLabel) dan dikasih warna gelap
+	code_label.text = "[center][color=#3E2723]Mesin berhasil diaktifkan![/color][/center]"
+	code_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	code_label.add_theme_font_size_override("normal_font_size", 24)
 
 	answer_container.hide()
 	answer_input.hide()
@@ -150,19 +167,18 @@ func show_success():
 	next_button.show()
 	next_button.text = "Tutup"
 
-
-# TOMBOL TUTUP / JAWAB
 func _on_next_button_pressed():
-
 	if awaiting_close:
 		hide()
 		awaiting_close = false
-
 		if is_instance_valid(current_machine):
 			current_machine.aktifkan_mesin()
-
 		current_machine = null
 		return
-
 	if questions[current_question]["type"] == "input":
 		submit_answer()
+
+func _on_close_button_pressed() -> void:
+	hide() # Sembunyikan pop-up
+	awaiting_close = false
+	current_machine = null

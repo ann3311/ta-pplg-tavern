@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dsyjv3cgggns1"]
+
+[ext_resource type="Texture2D" uid="uid://deqjbk0r8d07f" path="res://assets/crystal.png" id="1_0mmd5"]
+[ext_resource type="Script" uid="uid://c6xu1pmx7hren" path="res://scripts/crystal.gd" id="1_t4dcj"]
+
+[node name="Area2D" type="Area2D" unique_id=1425924889]
+collision_layer = 8
+collision_mask = 15
+script = ExtResource("1_t4dcj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1803108020]
+position = Vector2(-1.000001, 0.9999981)
+scale = Vector2(0.20035462, 0.20035464)
+texture = ExtResource("1_0mmd5")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=2048801658]
+position = Vector2(-0.99999994, 0)
+scale = Vector2(0.20990187, 0.20990187)
+polygon = PackedVector2Array(-49, -35, -49.40294, 23.25708, -57.169567, 23.820652, -4.7683716e-07, 104.810875, 52.405434, 23.820652, 45.297108, 23.25708, 47, -36, -4.7683716e-07, -85.75435)
