@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://tuty778e3ejx"]
 
+[ext_resource type="Script" uid="uid://dr0r20p436adb" path="res://scripts/mesin_transaksi.gd" id="1_877b1"]
 [ext_resource type="Texture2D" uid="uid://bxeiabqwjitlu" path="res://assets/mesin transaksi 8 frme.png" id="1_d1vxm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_877b1"]
@@ -34,7 +35,11 @@ region = Rect2(1626, 0, 271, 724)
 atlas = ExtResource("1_d1vxm")
 region = Rect2(1897, 0, 271, 724)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_uase6"]
+atlas = ExtResource("1_d1vxm")
+region = Rect2(0, 0, 271, 724)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ql73s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -62,20 +67,44 @@ animations = [{
 "texture": SubResource("AtlasTexture_xjbux")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uase6")
+}],
+"loop": 1,
+"name": &"mati",
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0s4m"]
+size = Vector2(280, 253.33334)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(52, 30)
+size = Vector2(248.66666, 134.33333)
 
-[node name="MesinTransaksi" type="CharacterBody2D" unique_id=1915726969]
+[node name="MesinTransaksi" type="AnimatedSprite2D" unique_id=942923812]
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_ql73s")
+animation = &"mati"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=566395774]
-position = Vector2(84.1198, 52.63566)
-scale = Vector2(0.21313809, 0.2131381)
-sprite_frames = SubResource("SpriteFrames_xrivr")
+[node name="Area2D" type="Area2D" parent="." unique_id=110754377]
+script = ExtResource("1_877b1")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=567279440]
-position = Vector2(86, 44)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=103340202]
+position = Vector2(10, 10.000001)
+shape = SubResource("RectangleShape2D_v0s4m")
+
+[node name="InteractPrompt" type="Label" parent="Area2D" unique_id=1358965408]
+offset_left = 106.0
+offset_top = 65.0
+offset_right = 323.3333
+offset_bottom = 150.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2048006305]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=567279440]
+position = Vector2(6.6666665, -26.666664)
 shape = SubResource("RectangleShape2D_xrivr")
