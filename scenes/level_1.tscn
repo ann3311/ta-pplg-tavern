@@ -26860,6 +26860,7 @@ theme_override_fonts/font = ExtResource("9_2y5yt")
 [node name="QuizLayer" type="CanvasLayer" parent="." unique_id=501410567]
 
 [node name="QuizPopup" type="Control" parent="QuizLayer" unique_id=1323856017]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

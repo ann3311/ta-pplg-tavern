@@ -11,10 +11,11 @@ config_version=5
 [application]
 
 config/name="TA PPLG"
-run/main_scene="uid://whhwsxg8kx4v"
+run/main_scene="uid://c2uuywgx3fifb"
 run/disable_stdout=true
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
 [display]
 
 window/size/viewport_width=640
