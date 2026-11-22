@@ -70,7 +70,7 @@ animations = [{
 radius = 6.0
 
 [node name="MagicAttack" type="Area2D" unique_id=1812388420]
-collision_mask = 4
+collision_mask = 5
 script = ExtResource("1_fa2u4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1769715249]
