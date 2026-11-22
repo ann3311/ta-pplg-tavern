@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://x2dqybxs5d1l"]
+
+[ext_resource type="Script" uid="uid://b2tbtjjt6wfma" path="res://scripts/coin_ui.gd" id="1_to2q1"]
+[ext_resource type="Texture2D" uid="uid://d0v60hebst5at" path="res://assets/coin-removebg-preview.png" id="2_rkybt"]
+
+[node name="CoinUI" type="CanvasLayer" unique_id=1026600359]
+script = ExtResource("1_to2q1")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1578878804]
+offset_right = 25.0
+offset_bottom = 23.0
+
+[node name="smallcoin" type="TextureRect" parent="HBoxContainer" unique_id=712680067]
+custom_minimum_size = Vector2(23, 0)
+layout_mode = 2
+texture = ExtResource("2_rkybt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="smallcoinLabel" type="Label" parent="HBoxContainer" unique_id=327100204]
+layout_mode = 2
+text = "0"

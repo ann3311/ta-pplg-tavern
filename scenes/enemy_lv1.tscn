@@ -66,6 +66,12 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ufpnh"]
+bg_color = Color(0.22352941, 0.1764706, 0.16078432, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_df8oa"]
+bg_color = Color(0.33333334, 0.8392157, 0.41960785, 1)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1359925642 groups=["enemy"]]
 collision_layer = 4
 collision_mask = 7
@@ -78,3 +84,14 @@ frame_progress = 0.5903074
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=699158214]
 polygon = PackedVector2Array(12, 26, 12, 23, 13, 23, 13, 22, 14, 22, 14, 14, 14, 13, 23, 13, 24, 13, 24, 22, 25, 22, 25, 23, 26, 23, 26, 27, 12, 27)
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1040156989]
+offset_left = 9.0
+offset_top = 8.0
+offset_right = 29.0
+offset_bottom = 11.0
+theme_override_styles/background = SubResource("StyleBoxFlat_ufpnh")
+theme_override_styles/fill = SubResource("StyleBoxFlat_df8oa")
+max_value = 3.0
+value = 3.0
+show_percentage = false
