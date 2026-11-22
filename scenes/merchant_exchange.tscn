@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://cvwlyeyji6rq1"]
+
+[ext_resource type="Texture2D" uid="uid://4qbqw5n8bg53" path="res://assets/1.png" id="1_7hsnh"]
+[ext_resource type="Script" uid="uid://cabavsx23md01" path="res://scripts/merchant_exchange.gd" id="1_d2an5"]
+[ext_resource type="Texture2D" uid="uid://3arhr2cypqwp" path="res://assets/Gold Coin (2).png" id="2_d2an5"]
+[ext_resource type="Texture2D" uid="uid://cpbdl6kfps561" path="res://assets/Gold Coin.png" id="3_qgq4s"]
+[ext_resource type="Texture2D" uid="uid://ddrwgg44q0v7r" path="res://assets/tukar on.png" id="4_0s1ao"]
+[ext_resource type="Texture2D" uid="uid://b3en7ms62w3m1" path="res://assets/tukar off.png" id="5_bsbvj"]
+[ext_resource type="Texture2D" uid="uid://3m1puntjhvlv" path="res://assets/tab_collectible_on.png" id="6_6tj1o"]
+[ext_resource type="Texture2D" uid="uid://dpjroevaa0u46" path="res://assets/tab_collectible_off.png" id="7_0im4l"]
+[ext_resource type="Texture2D" uid="uid://ik8e16f4lxyc" path="res://assets/tab_coins_off.png" id="8_gtq5b"]
+[ext_resource type="Texture2D" uid="uid://dm60mtasw4inq" path="res://assets/tab_coins_on.png" id="9_whjvx"]
+[ext_resource type="Texture2D" uid="uid://cd62sieo8f5y3" path="res://assets/Panel Hadiah Koin dan Energi.png" id="10_t4fgp"]
+
+[sub_resource type="SystemFont" id="SystemFont_xrivr"]
+
+[node name="MerchantExchange" type="CanvasLayer" unique_id=1400235287]
+script = ExtResource("1_d2an5")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1642113944]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.19215687)
+
+[node name="Panel" type="Control" parent="." unique_id=880417980]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="Panel" unique_id=1883882851]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 9.0
+offset_right = 1.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_7hsnh")
+expand_mode = 1
+
+[node name="TextureButton" type="TextureButton" parent="Panel/Background" unique_id=1367191863]
+layout_mode = 0
+offset_left = 522.0
+offset_top = 26.0
+offset_right = 591.0
+offset_bottom = 72.0
+texture_normal = ExtResource("2_d2an5")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="Panel/Background" unique_id=1265718189]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.15400001
+anchor_bottom = 0.064
+offset_left = 210.0
+offset_top = 61.0
+offset_right = 463.44
+offset_bottom = 60.96
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 11
+theme_override_constants/shadow_offset_y = 24
+theme_override_fonts/font = SubResource("SystemFont_xrivr")
+theme_override_font_sizes/font_size = 11
+text = "Tukarkan item untuk mendapatkan atribut"
+
+[node name="CollectibleContent" type="TextureRect" parent="Panel" unique_id=647127892]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 211.0
+offset_top = 121.0
+offset_right = 556.9726
+offset_bottom = 297.0
+texture = ExtResource("3_qgq4s")
+expand_mode = 1
+
+[node name="TukarGold" type="TextureButton" parent="Panel/CollectibleContent" unique_id=326701805]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 91.0
+offset_right = 118.44444
+offset_bottom = 152.0
+texture_normal = ExtResource("4_0s1ao")
+texture_pressed = ExtResource("5_bsbvj")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="TukarEnergy" type="TextureButton" parent="Panel/CollectibleContent" unique_id=1398873962]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 91.0
+offset_right = 220.44444
+offset_bottom = 152.0
+texture_normal = ExtResource("4_0s1ao")
+texture_pressed = ExtResource("5_bsbvj")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="TukarHeart" type="TextureButton" parent="Panel/CollectibleContent" unique_id=378513524]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 91.0
+offset_right = 320.44446
+offset_bottom = 152.0
+texture_normal = ExtResource("4_0s1ao")
+texture_pressed = ExtResource("5_bsbvj")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="TabCollectible" type="TextureButton" parent="Panel" unique_id=1886988161]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 232.0
+offset_top = 95.0
+offset_right = 368.99414
+offset_bottom = 129.0
+toggle_mode = true
+texture_normal = ExtResource("7_0im4l")
+texture_pressed = ExtResource("6_6tj1o")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="TabCoins" type="TextureButton" parent="Panel" unique_id=2115217710]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 371.0
+offset_top = 95.0
+offset_right = 503.9649
+offset_bottom = 128.0
+toggle_mode = true
+texture_normal = ExtResource("8_gtq5b")
+texture_pressed = ExtResource("9_whjvx")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="CoinsContent" type="TextureRect" parent="Panel" unique_id=759686112]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 234.0
+offset_top = 141.0
+offset_right = 477.75342
+offset_bottom = 265.0
+texture = ExtResource("10_t4fgp")
+expand_mode = 1
+
+[node name="TukarGoldCoin" type="TextureButton" parent="Panel/CoinsContent" unique_id=1930706668]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 72.0
+offset_right = 106.44446
+offset_bottom = 133.0
+texture_normal = ExtResource("4_0s1ao")
+texture_pressed = ExtResource("5_bsbvj")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="TukarGoldCoin1" type="TextureButton" parent="Panel/CoinsContent" unique_id=664164646]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 71.0
+offset_right = 228.44446
+offset_bottom = 132.0
+texture_normal = ExtResource("4_0s1ao")
+texture_pressed = ExtResource("5_bsbvj")
+ignore_texture_size = true
+stretch_mode = 6
