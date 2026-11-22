@@ -1,44 +1,49 @@
 extends CharacterBody2D
 
-@export var jarak_serang := 60.0        # player masuk sini: musuh menyerang
-@export var cooldown_serang := 1.5      # jeda antar serangan (detik)
+@export var hp: int = 3
+@export var jarak_serang: float = 60.0
+@export var sprite_asli_hadap_kanan: bool = true
 
-var menyerang := false
-var bisa_serang := true
-var player: Node2D
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
-@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+var player: Node2D = null
+var sudah_mati: bool = false
 
 func _ready() -> void:
+	add_to_group("enemy")
 	player = get_tree().get_first_node_in_group("player")
-	sprite.play("diam")
+	anim.play("idle")
 
 func _physics_process(_delta: float) -> void:
-	if menyerang or not bisa_serang or player == null:
+	if sudah_mati:
 		return
 
-	if global_position.distance_to(player.global_position) <= jarak_serang:
-		_serang()
+	if player == null:
+		player = get_tree().get_first_node_in_group("player")
+		return
 
+	var jarak = global_position.distance_to(player.global_position)
 
-func _serang() -> void:
-	menyerang = true
-	bisa_serang = false
-	sprite.play("attack")
+	if jarak <= jarak_serang:
+		var player_di_kanan = player.global_position.x > global_position.x
+		anim.flip_h = (not player_di_kanan) if sprite_asli_hadap_kanan else player_di_kanan
+		if anim.animation != "attack":
+			anim.play("attack")
+	else:
+		if anim.animation != "idle":
+			anim.play("idle")
 
-	# Lama serangan mengikuti durasi animasi
-	var durasi := 0.6
-	var frames := sprite.sprite_frames
-	if frames:
-		var fps := frames.get_animation_speed("attack")
-		var jumlah := frames.get_frame_count("attack")
-		if fps > 0:
-			durasi = jumlah / fps
-	await get_tree().create_timer(durasi).timeout
+func take_damage(jumlah: int = 1) -> void:
+	if sudah_mati:
+		return
 
-	# Selesai menyerang, kembali diam
-	menyerang = false
-	sprite.play("diam")
+	hp -= jumlah
+	print("Enemy terkena serangan! HP Enemy: ", hp)
 
-	await get_tree().create_timer(cooldown_serang).timeout
-	bisa_serang = true
+	if hp <= 0:
+		sudah_mati = true
+		print("ENEMY MATI!")
+		queue_free()
+		return
+
+	#

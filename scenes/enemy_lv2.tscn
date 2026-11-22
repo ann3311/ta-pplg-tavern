@@ -188,7 +188,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_abhrr")
 }],
 "loop": 1,
-"name": &"diam",
+"name": &"idle",
 "speed": 5.0
 }, {
 "frames": [{
@@ -250,8 +250,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
-size = Vector2(49, 62)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2hoc"]
+radius = 20.5
+height = 64.0
 
 [node name="EnemyLevel2" type="CharacterBody2D" unique_id=1042654449]
 
@@ -259,10 +260,8 @@ size = Vector2(49, 62)
 position = Vector2(83, 111)
 scale = Vector2(0.265625, 0.265625)
 sprite_frames = SubResource("SpriteFrames_xrivr")
-animation = &"attack"
-frame = 2
-frame_progress = 0.73153514
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=220035415]
 position = Vector2(79.5, 116)
-shape = SubResource("RectangleShape2D_13qdw")
+shape = SubResource("CapsuleShape2D_g2hoc")

@@ -7,8 +7,10 @@
 script = ExtResource("1_to2q1")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1578878804]
-offset_right = 25.0
-offset_bottom = 23.0
+offset_left = 111.0
+offset_top = 12.0
+offset_right = 148.0
+offset_bottom = 35.0
 
 [node name="smallcoin" type="TextureRect" parent="HBoxContainer" unique_id=712680067]
 custom_minimum_size = Vector2(23, 0)
