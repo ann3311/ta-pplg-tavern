@@ -24,6 +24,7 @@ var current_machine: Area2D = null
 var awaiting_close = false
 
 var questions = [
+	# ===== LEVEL 1: THE BROKEN POTION MACHINE (EASY) =====
 	{
 		"title": "Tebak Output",
 		"code": "int a = 10;\nint b = 3;\ncout << a % b + 5;",
@@ -35,7 +36,7 @@ var questions = [
 	{
 		"title": "Lengkapi Operator",
 		"code": "int a = 15;\nint b = 5;\ncout << a ___ b;",
-		"question": "Output yang diinginkan adalah 3.\nTuliskan operator yang tepat!",
+		"question": "Output yang diinginkan adalah 3.\nTuliskan operator yang tepat untuk mengisi bagian kosong!",
 		"type": "input",
 		"correct": "/"
 	},
@@ -52,20 +53,57 @@ var questions = [
 		"question": "\"Output dari program tersebut adalah 7.\"\nApakah pernyataan tersebut benar atau salah?",
 		"type": "true_false",
 		"correct": "Benar"
-	}
+	},
+	
+	# ===== LEVEL 2: THE MERCHANT'S LOCKED VAULT (MEDIUM) =====
+	{
+		"title": "Perbandingan Dasar",
+		"code": "int a = 10;\nint b = 7;\ncout << (a > b);",
+		"question": "Berapakah output program tersebut?",
+		"type": "multiple",
+		"answers": ["A. 0", "B. 1", "C. 7", "D. 10"],
+		"correct": "B. 1"
+	},
+	{
+		"title": "Lengkapi Operator",
+		"code": "int x = 15;\nint y = 15;\ncout << (x _ y);",
+		"question": "Output yang diinginkan adalah 1. Tuliskan operator yang tepat untuk mengisi bagian kosong!",
+		"type": "input",
+		"correct": "=="
+	},
+	{
+		"title": "Isi Output",
+		"code": "int a = 8;\nint b = 12;\ncout << (a != b);",
+		"question": "Tuliskan hasil output program tersebut!",
+		"type": "input",
+		"correct": "1"
+	},
+	{
+		"title": "Benar atau Salah?",
+		"code": "int x = 20;\nint y = 15;\ncout << (x < y);",
+		"question": "\"Output dari program tersebut adalah 1.\"\nApakah pernyataan tersebut benar atau salah?",
+		"type": "true_false",
+		"correct": "Salah"
+	},
+
+	# ===== LEVEL 3: THE CORE SYSTEM CHAMBER (HARD) =====
+	# (Nanti kamu tinggal tambahin di sini sesuai GDD halaman 12)
 ]
 
 func _ready():
 	hide()
 	feedback_label.hide()
 	next_button.pressed.connect(_on_next_button_pressed)
-	answer_a.pressed.connect(func(): check_answer("A. 6"))
-	answer_b.pressed.connect(func(): check_answer("B. 7"))
-	answer_c.pressed.connect(func(): check_answer("C. 8"))
-	answer_d.pressed.connect(func(): check_answer("D. 9"))
+	
+	# HUBUNGKAN TOMBOL SECARA DINAMIS (Gak peduli soalnya apa)
+	answer_a.pressed.connect(func(): check_answer(answer_a.text))
+	answer_b.pressed.connect(func(): check_answer(answer_b.text))
+	answer_c.pressed.connect(func(): check_answer(answer_c.text))
+	answer_d.pressed.connect(func(): check_answer(answer_d.text))
+	
 	button_true.pressed.connect(func(): check_answer("Benar"))
 	button_false.pressed.connect(func(): check_answer("Salah"))
-	#$CloseButton.pressed.connect(_on_close_button_pressed)
+	#$CloseButton.pressed.connect(_on_close_button_pressed)oseButton.pressed.connect(_on_close_button_pressed)
 
 func show_question(question_index: int, machine: Area2D):
 	current_question = question_index
