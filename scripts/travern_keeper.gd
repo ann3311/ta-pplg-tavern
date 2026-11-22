@@ -91,7 +91,7 @@ func _ready() -> void:
 
 func setup_prompt() -> void:
 
-	prompt.text = "E  TALK"
+	prompt.text = "I  TALK"
 	prompt.size = Vector2(115, 32)
 
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

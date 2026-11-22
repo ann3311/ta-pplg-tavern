@@ -24,7 +24,8 @@ var door_opened: bool = false
 
 
 func _ready() -> void:
-
+	print("TEST: LEVEL 1 BERHASIL DIMUAT!")
+	
 	player.start_moving()
 
 	# Sembunyikan tombol EXIT

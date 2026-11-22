@@ -13,7 +13,7 @@ func _ready() -> void:
 
 
 func setup_exit_prompt() -> void:
-	exit_prompt.text = "F  EXIT"
+	exit_prompt.text = "E  EXIT"
 	exit_prompt.size = Vector2(115, 32)
 
 	exit_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
