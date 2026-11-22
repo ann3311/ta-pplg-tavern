@@ -5,8 +5,6 @@
 [ext_resource type="FontFile" uid="uid://dalxqwh4plbn" path="res://assets/fonts/PixelOperator8.ttf" id="4_ujnyd"]
 
 [sub_resource type="GDScript" id="GDScript_er5qu"]
-script/source = "
-"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xrivr"]
 atlas = ExtResource("2_qcjqi")

@@ -1,76 +1,81 @@
 [gd_scene format=3 uid="uid://tuty778e3ejx"]
 
-[ext_resource type="Texture2D" uid="uid://bbnil7k23vkd4" path="res://assets/Pixel-Art Checkout Terminal Animation Sheet.png" id="1_1oeaf"]
+[ext_resource type="Texture2D" uid="uid://bxeiabqwjitlu" path="res://assets/mesin transaksi 8 frme.png" id="1_d1vxm"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_81887"]
-atlas = ExtResource("1_1oeaf")
-region = Rect2(0, 0, 384, 512)
+[sub_resource type="AtlasTexture" id="AtlasTexture_877b1"]
+atlas = ExtResource("1_d1vxm")
+region = Rect2(0, 0, 271, 724)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tmjeg"]
-atlas = ExtResource("1_1oeaf")
-region = Rect2(384, 0, 384, 512)
+[sub_resource type="AtlasTexture" id="AtlasTexture_aj6vk"]
+atlas = ExtResource("1_d1vxm")
+region = Rect2(271, 0, 271, 724)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_saa6p"]
-atlas = ExtResource("1_1oeaf")
-region = Rect2(768, 0, 384, 512)
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ylld"]
+atlas = ExtResource("1_d1vxm")
+region = Rect2(542, 0, 271, 724)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_mkku8"]
-atlas = ExtResource("1_1oeaf")
-region = Rect2(1152, 0, 384, 512)
+[sub_resource type="AtlasTexture" id="AtlasTexture_howxc"]
+atlas = ExtResource("1_d1vxm")
+region = Rect2(813, 0, 271, 724)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_bvbua"]
-atlas = ExtResource("1_1oeaf")
-region = Rect2(0, 512, 384, 512)
+[sub_resource type="AtlasTexture" id="AtlasTexture_o646u"]
+atlas = ExtResource("1_d1vxm")
+region = Rect2(1084, 0, 271, 724)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_guie0"]
-atlas = ExtResource("1_1oeaf")
-region = Rect2(384, 512, 384, 512)
+[sub_resource type="AtlasTexture" id="AtlasTexture_0cay8"]
+atlas = ExtResource("1_d1vxm")
+region = Rect2(1355, 0, 271, 724)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tmg6l"]
-atlas = ExtResource("1_1oeaf")
-region = Rect2(768, 512, 384, 512)
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkt8q"]
+atlas = ExtResource("1_d1vxm")
+region = Rect2(1626, 0, 271, 724)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_m0hi7"]
-atlas = ExtResource("1_1oeaf")
-region = Rect2(1152, 512, 384, 512)
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjbux"]
+atlas = ExtResource("1_d1vxm")
+region = Rect2(1897, 0, 271, 724)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_81887")
+"texture": SubResource("AtlasTexture_877b1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tmjeg")
+"texture": SubResource("AtlasTexture_aj6vk")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_saa6p")
+"texture": SubResource("AtlasTexture_7ylld")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_mkku8")
+"texture": SubResource("AtlasTexture_howxc")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bvbua")
+"texture": SubResource("AtlasTexture_o646u")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_guie0")
+"texture": SubResource("AtlasTexture_0cay8")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tmg6l")
+"texture": SubResource("AtlasTexture_pkt8q")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_m0hi7")
+"texture": SubResource("AtlasTexture_xjbux")
 }],
 "loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(52, 30)
+
 [node name="MesinTransaksi" type="CharacterBody2D" unique_id=1915726969]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=566395774]
-position = Vector2(75, 76.999985)
-scale = Vector2(0.14583333, 0.14583334)
+position = Vector2(84.1198, 52.63566)
+scale = Vector2(0.21313809, 0.2131381)
 sprite_frames = SubResource("SpriteFrames_xrivr")
-frame = 6
-frame_progress = 0.44806677
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=567279440]
+position = Vector2(86, 44)
+shape = SubResource("RectangleShape2D_xrivr")
