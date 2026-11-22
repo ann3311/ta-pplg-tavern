@@ -2,12 +2,8 @@
 extends Area2D
 
 @onready var exit_prompt: Label = $ExitPrompt
-@onready var door_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var player_near: bool = false
-var door_opening: bool = false
-var door_opened: bool = false
-
 
 func _ready() -> void:
 	setup_exit_prompt()
@@ -41,23 +37,8 @@ func setup_exit_prompt() -> void:
 
 
 func _process(_delta: float) -> void:
-
-	if not player_near:
-		return
-
-	if door_opening or door_opened:
-		return
-
-	if Input.is_action_just_pressed("exit"):
-
-		var level = get_tree().current_scene
-
-		# Periksa apakah 4 mesin sudah aktif
-		if not level.mission_completed:
-			print("PINTU TERKUNCI! SELESAIKAN 4 MESIN!")
-			return
-
-		buka_pintu()
+	if player_near and Input.is_action_just_pressed("exit"):
+		go_to_main_menu()
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -72,24 +53,5 @@ func _on_body_exited(body: Node2D) -> void:
 		exit_prompt.hide()
 
 
-func buka_pintu() -> void:
-
-	door_opening = true
-
-	print("SEMUA MISI SELESAI!")
-	print("EXIT DOOR TERBUKA!")
-
-	# Putar animasi membuka pintu
-	if door_sprite.sprite_frames.has_animation("close"):
-
-		door_sprite.play_backwards("close")
-
-		await door_sprite.animation_finished
-
-	door_opened = true
-	door_opening = false
-
-	print("PINTU BERHASIL DIBUKA!")
-
-	# Pindah ke Main Menu setelah animasi selesai
+func go_to_main_menu() -> void:
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")

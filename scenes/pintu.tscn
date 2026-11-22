@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://d1gee54uww500"]
+
+[ext_resource type="Texture2D" uid="uid://d47senrrb075" path="res://assets/doors-d2-closing-v.png" id="1_2blvv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5led"]
+atlas = ExtResource("1_2blvv")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_35vsr"]
+atlas = ExtResource("1_2blvv")
+region = Rect2(160, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s88o6"]
+atlas = ExtResource("1_2blvv")
+region = Rect2(320, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_merpy"]
+atlas = ExtResource("1_2blvv")
+region = Rect2(480, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1idnh"]
+atlas = ExtResource("1_2blvv")
+region = Rect2(640, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7qbt"]
+atlas = ExtResource("1_2blvv")
+region = Rect2(800, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwpgm"]
+atlas = ExtResource("1_2blvv")
+region = Rect2(960, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abli3"]
+atlas = ExtResource("1_2blvv")
+region = Rect2(1120, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1dmc2"]
+atlas = ExtResource("1_2blvv")
+region = Rect2(1280, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebvqw"]
+atlas = ExtResource("1_2blvv")
+region = Rect2(1440, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbfmt"]
+atlas = ExtResource("1_2blvv")
+region = Rect2(1600, 0, 160, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5led")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_35vsr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s88o6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_merpy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1idnh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7qbt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwpgm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_abli3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1dmc2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebvqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbfmt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Pintu" type="CharacterBody2D" unique_id=1517887492]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=745301398]
+position = Vector2(180, 55)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+frame_progress = 0.45510688
