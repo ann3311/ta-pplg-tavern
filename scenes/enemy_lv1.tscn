@@ -72,9 +72,12 @@ bg_color = Color(0.22352941, 0.1764706, 0.16078432, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_df8oa"]
 bg_color = Color(0.33333334, 0.8392157, 0.41960785, 1)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
+size = Vector2(20, 15)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1359925642 groups=["enemy"]]
-collision_layer = 4
-collision_mask = 7
+collision_layer = 2
+collision_mask = 3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=176268346]
 position = Vector2(19, 15)
@@ -95,3 +98,11 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_df8oa")
 max_value = 3.0
 value = 3.0
 show_percentage = false
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=2055839708]
+visible = false
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1070641711]
+position = Vector2(19, 19.5)
+shape = SubResource("RectangleShape2D_ql73s")
