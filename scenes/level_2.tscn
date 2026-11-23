@@ -14,6 +14,10 @@
 [ext_resource type="PackedScene" uid="uid://dsyjv3cgggns1" path="res://scenes/crystal.tscn" id="12_172wr"]
 [ext_resource type="PackedScene" uid="uid://dcrblhrwfc1uf" path="res://scenes/heartcrystal.tscn" id="13_fldb1"]
 [ext_resource type="Script" uid="uid://dy8aualphchf6" path="res://scripts/heartcrystal.gd" id="14_guvtl"]
+[ext_resource type="Script" uid="uid://d0y15h2b8d4b8" path="res://scripts/quiz_popup.gd" id="15_wdtqu"]
+[ext_resource type="Texture2D" uid="uid://b58uwhmbksymr" path="res://assets/bg quiz lv2.png" id="16_7qsfm"]
+[ext_resource type="FontFile" uid="uid://bdkggp3nixh05" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="17_bv48q"]
+[ext_resource type="Script" uid="uid://djffqqy4w64jq" path="res://scripts/exit_level2.gd" id="18_7qsfm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nmjpi"]
 texture = ExtResource("1_jm1iu")
@@ -45362,6 +45366,18 @@ texture = ExtResource("2_pbc48")
 [sub_resource type="TileSet" id="TileSet_njqwk"]
 sources/0 = SubResource("TileSetAtlasSource_172wr")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k22d5"]
+bg_color = Color(0.86089396, 0, 0.11647669, 1)
+border_blend = true
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 10
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
+size = Vector2(46, 20)
+
 [node name="Level2" type="Node2D" unique_id=724443591]
 script = ExtResource("1_wo48x")
 
@@ -45388,16 +45404,29 @@ tile_map_data = PackedByteArray("AAAVAA4AAAAeACwAAAAVAA8AAAAeAC0AAAAWAA4AAAAfACw
 tile_set = SubResource("TileSet_njqwk")
 
 [node name="MesinTransaksi" parent="." unique_id=1915726969 instance=ExtResource("7_y0kc7")]
-position = Vector2(-23, 155)
+position = Vector2(59, 210.99998)
+scale = Vector2(0.18, 0.18)
 
-[node name="MesinTransaksi3" parent="." unique_id=1420172728 instance=ExtResource("7_y0kc7")]
-position = Vector2(508, -5)
+[node name="MesinTransaksi2" parent="." unique_id=942923812 instance=ExtResource("7_y0kc7")]
+position = Vector2(388.00003, 234.99998)
+scale = Vector2(0.18, 0.18)
 
-[node name="MesinTransaksi4" parent="." unique_id=1600527610 instance=ExtResource("7_y0kc7")]
-position = Vector2(227, -24)
+[node name="Area2D" parent="MesinTransaksi2" index="0" unique_id=110754377]
+nomor_soal = 5
 
-[node name="MesinTransaksi2" parent="." unique_id=1541915203 instance=ExtResource("7_y0kc7")]
-position = Vector2(302, 190)
+[node name="MesinTransaksi3" parent="." unique_id=2084856909 instance=ExtResource("7_y0kc7")]
+position = Vector2(570, 44.99997)
+scale = Vector2(0.18, 0.18)
+
+[node name="Area2D" parent="MesinTransaksi3" index="0" unique_id=110754377]
+nomor_soal = 6
+
+[node name="MesinTransaksi4" parent="." unique_id=987759188 instance=ExtResource("7_y0kc7")]
+position = Vector2(303.99997, 37)
+scale = Vector2(0.18, 0.18)
+
+[node name="Area2D" parent="MesinTransaksi4" index="0" unique_id=110754377]
+nomor_soal = 7
 
 [node name="Pintu" parent="." unique_id=1517887492 instance=ExtResource("4_eqxsl")]
 position = Vector2(466, 175)
@@ -45454,7 +45483,7 @@ scale = Vector2(1.5, 1.5)
 coin_type = 1
 
 [node name="Player" parent="." unique_id=1716430634 instance=ExtResource("3_pbc48")]
-position = Vector2(-15, 112)
+position = Vector2(25, 298)
 scale = Vector2(0.5, 0.5)
 
 [node name="smallcoin" parent="." unique_id=729879487 instance=ExtResource("11_hey2k")]
@@ -45513,3 +45542,152 @@ script = ExtResource("14_guvtl")
 position = Vector2(444, 78)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("14_guvtl")
+
+[node name="QuizLayer" type="CanvasLayer" parent="." unique_id=592862733]
+
+[node name="QuizPopup" type="Control" parent="QuizLayer" unique_id=2054502087]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_wdtqu")
+
+[node name="BackgroundQuiz" type="TextureRect" parent="QuizLayer/QuizPopup" unique_id=144342320]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 59.0
+offset_top = 19.0
+offset_right = -54.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_7qsfm")
+expand_mode = 1
+
+[node name="CloseButton" type="Button" parent="QuizLayer/QuizPopup" unique_id=1231359642]
+layout_mode = 1
+offset_left = 55.0
+offset_top = 50.0
+offset_right = 105.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("17_bv48q")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_k22d5")
+text = "X"
+
+[node name="Control" type="Control" parent="QuizLayer/QuizPopup" unique_id=629073870]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="FeedbackLabel" type="Label" parent="QuizLayer/QuizPopup/Control" unique_id=1405556545]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 200.0
+offset_right = 510.0
+offset_bottom = 250.0
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="QuizLayer/QuizPopup" unique_id=1503731531]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 140.0
+offset_top = 100.0
+offset_right = -130.0
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_right = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="QuizLayer/QuizPopup/MarginContainer" unique_id=324759196]
+layout_mode = 2
+accessibility_region = true
+alignment = 1
+
+[node name="QuestionLabel" type="RichTextLabel" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer" unique_id=1173262985]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+bbcode_enabled = true
+fit_content = true
+
+[node name="CodeLabel" type="RichTextLabel" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer" unique_id=386974892]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+bbcode_enabled = true
+fit_content = true
+
+[node name="AnswerContainer" type="GridContainer" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer" unique_id=734737603]
+layout_mode = 2
+columns = 2
+
+[node name="AnswerA" type="Button" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer/AnswerContainer" unique_id=1726392014]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="AnswerB" type="Button" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer/AnswerContainer" unique_id=1355267637]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="AnswerC" type="Button" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer/AnswerContainer" unique_id=610883875]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="AnswerD" type="Button" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer/AnswerContainer" unique_id=1916952800]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="AnswerInput" type="LineEdit" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer" unique_id=1866906420]
+layout_mode = 2
+
+[node name="TrueFalseContainer" type="VBoxContainer" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer" unique_id=2054990344]
+layout_mode = 2
+
+[node name="ButtonTrue" type="Button" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer/TrueFalseContainer" unique_id=701639173]
+layout_mode = 2
+text = "True"
+
+[node name="ButtonFalse" type="Button" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer/TrueFalseContainer" unique_id=715790988]
+layout_mode = 2
+text = "False"
+
+[node name="NextButton" type="Button" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer" unique_id=1389136448]
+layout_mode = 2
+
+[node name="ExitDoor" type="Area2D" parent="." unique_id=950014283]
+position = Vector2(250, 100)
+script = ExtResource("18_7qsfm")
+
+[node name="ExitPrompt" type="Label" parent="ExitDoor" unique_id=1654603656]
+offset_left = -152.0
+offset_top = -28.0
+offset_right = -112.0
+offset_bottom = -5.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor" unique_id=1444390034]
+position = Vector2(-106, -45)
+shape = SubResource("RectangleShape2D_ql73s")
+
+[connection signal="pressed" from="QuizLayer/QuizPopup/CloseButton" to="QuizLayer/QuizPopup" method="_on_close_button_pressed"]
+
+[editable path="MesinTransaksi"]
+[editable path="MesinTransaksi2"]
+[editable path="MesinTransaksi3"]
+[editable path="MesinTransaksi4"]
