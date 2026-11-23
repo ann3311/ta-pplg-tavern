@@ -82,7 +82,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mbfmt")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"default",
 "speed": 5.0
 }]
@@ -92,4 +92,5 @@ animations = [{
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=745301398]
 position = Vector2(180, 55)
 sprite_frames = SubResource("SpriteFrames_xrivr")
-frame_progress = 0.45510688
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1780163898]
