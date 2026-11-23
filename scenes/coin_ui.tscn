@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://d0v60hebst5at" path="res://assets/coin-removebg-preview.png" id="2_rkybt"]
 
 [node name="CoinUI" type="CanvasLayer" unique_id=1026600359]
+process_mode = 3
 script = ExtResource("1_to2q1")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1578878804]
