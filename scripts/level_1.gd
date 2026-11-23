@@ -1,10 +1,13 @@
 
 extends Node2D
+const MERCHANT_UI := preload("res://scenes/merchant_exchange.tscn")
+var merchant_ui: Node = null
 
 @onready var player = $Player
 @onready var exit_door = $ExitDoor
 @onready var door_sprite: AnimatedSprite2D = $ExitDoor/AnimatedSprite2D
 @onready var exit_prompt: Label = $ExitDoor/ExitPrompt
+
 
 # =================================
 # SISTEM MISI
@@ -104,6 +107,12 @@ func _on_exit_body_exited(body: Node2D) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 
+	# BUKA MERCHANT (tombol I)
+	if event.is_action_pressed("merchant") and merchant_ui == null and not get_tree().paused:
+		buka_merchant()
+		get_viewport().set_input_as_handled()
+		return
+		
 	if event is InputEventKey and event.pressed and not event.echo:
 
 		if event.keycode == KEY_F:
@@ -114,9 +123,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if door_opening or door_opened:
 				return
 
-			# CEK PENYELESAIAN MISI
 			if not mission_completed:
-
 				print("PINTU TERKUNCI!")
 				print(
 					"MESIN SELESAI: ",
@@ -124,12 +131,9 @@ func _unhandled_input(event: InputEvent) -> void:
 					"/",
 					total_machines
 				)
-
 				return
 
-			# JIKA SEMUA MISI SELESAI
 			buka_pintu()
-
 
 # =================================
 # ANIMASI MEMBUKA PINTU
@@ -183,3 +187,15 @@ func buka_pintu() -> void:
 	get_tree().change_scene_to_file(
 		"res://scenes/select_level.tscn"
 	)
+	
+func buka_merchant() -> void:
+	merchant_ui = MERCHANT_UI.instantiate()
+	merchant_ui.tree_exiting.connect(_on_merchant_closed)
+	add_child(merchant_ui)
+	get_tree().paused = true
+
+
+func _on_merchant_closed() -> void:
+	merchant_ui = null
+	if is_inside_tree():
+		get_tree().paused = false
