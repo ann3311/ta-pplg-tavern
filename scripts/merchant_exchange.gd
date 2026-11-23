@@ -26,6 +26,9 @@ func _ready() -> void:
 	%TukarEnergy.pressed.connect(_tukar_energy)
 	%TukarHeart.pressed.connect(_tukar_heart)
 	%BtnClose.pressed.connect(tutup)
+	
+	%TukarGoldCoin.pressed.connect(_beli_energy)
+	%TukarGoldCoin1.pressed.connect(_beli_nyawa)
 	_refresh()
 
 
@@ -66,6 +69,9 @@ func _refresh() -> void:
 	_set_btn(%TukarGold, Coin.gold_coin >= 5)
 	_set_btn(%TukarEnergy, Crystal.total_crystal >= 3 and not energy_penuh)
 	_set_btn(%TukarHeart, HeartCrystal.total_heart >= 3 and not nyawa_penuh)
+	
+	_set_btn(%TukarGoldCoin, Coin.small_coin >= 50 and not energy_penuh)
+	_set_btn(%TukarGoldCoin1, Coin.small_coin >= 100 and not nyawa_penuh)
 
 func _set_btn(btn: BaseButton, enough: bool) -> void:
 	btn.disabled = not enough
@@ -106,3 +112,31 @@ func _tukar_heart() -> void:
 	HeartCrystal.total_heart -= 3
 	p.tambah_lives(1)
 	_refresh()
+	
+func _beli_energy() -> void:
+	if Coin.small_coin < 50:
+		return
+	var p = _get_player()
+	if p == null:
+		return
+	if p.current_energy >= p.max_energy:
+		print("ENERGY SUDAH PENUH!")
+		return
+	Coin.small_coin -= 50
+	p.tambah_energy(30)
+	_refresh()
+
+
+func _beli_nyawa() -> void:
+	if Coin.small_coin < 100:
+		return
+	var p = _get_player()
+	if p == null:
+		return
+	if p.current_lives >= p.max_lives:
+		print("NYAWA SUDAH PENUH!")
+		return
+	Coin.small_coin -= 100
+	p.tambah_lives(1)
+	_refresh()
+	

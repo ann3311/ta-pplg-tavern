@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bh8wy07555d3j"]
+
+[ext_resource type="Texture2D" uid="uid://bsqib5180pl5p" path="res://assets/core system system.png" id="1_txa41"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mxvsf"]
+atlas = ExtResource("1_txa41")
+region = Rect2(0, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cfqb0"]
+atlas = ExtResource("1_txa41")
+region = Rect2(384, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7r6w6"]
+atlas = ExtResource("1_txa41")
+region = Rect2(768, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mmir3"]
+atlas = ExtResource("1_txa41")
+region = Rect2(1152, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6rgg"]
+atlas = ExtResource("1_txa41")
+region = Rect2(0, 512, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aykxt"]
+atlas = ExtResource("1_txa41")
+region = Rect2(384, 512, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5544"]
+atlas = ExtResource("1_txa41")
+region = Rect2(768, 512, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73i5m"]
+atlas = ExtResource("1_txa41")
+region = Rect2(1152, 512, 384, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mxvsf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfqb0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7r6w6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mmir3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h6rgg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aykxt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v5544")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_73i5m")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=2000329799]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=313453710]
+position = Vector2(127.75, 161.33337)
+scale = Vector2(0.2044271, 0.2044271)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+frame_progress = 0.6285073
