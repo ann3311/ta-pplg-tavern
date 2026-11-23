@@ -6,6 +6,7 @@ extends CanvasLayer
 const SCENE_LEVEL := [
 	"res://scenes/level_1.tscn",
 	"res://scenes/level_2.tscn",
+	"res://scenes/level_3.tscn",
 ]
 
 

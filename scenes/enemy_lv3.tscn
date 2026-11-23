@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://b4segjckunnn0"]
+
+[ext_resource type="Texture2D" uid="uid://cw8si2dgjh60k" path="res://assets/musu level3.png" id="1_yabxy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yabxy"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(0, 0, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tl44j"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(271, 0, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4f8cs"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(542, 0, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqrd0"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(813, 0, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vhil"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(1084, 0, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjfvx"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(1355, 0, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6uakp"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(1626, 0, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4ku5"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(1897, 0, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1tlo"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(1897, 482, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtl6n"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(1626, 482, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i6dqy"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(1355, 482, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0fjj"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(1084, 482, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nb12i"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(813, 482, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4klc"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(542, 482, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wqojc"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(271, 482, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vm03m"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(0, 482, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8v3v2"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(0, 241, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7j7hh"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(271, 241, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6c01h"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(542, 241, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17yx0"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(813, 241, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmtdk"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(1084, 241, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mh5dq"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(1355, 241, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6j02g"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(1626, 241, 271, 241)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qofq5"]
+atlas = ExtResource("1_yabxy")
+region = Rect2(1897, 241, 271, 241)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yabxy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tl44j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4f8cs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqrd0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5vhil")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjfvx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6uakp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k4ku5")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1tlo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qtl6n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i6dqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0fjj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nb12i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4klc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wqojc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vm03m")
+}],
+"loop": 1,
+"name": &"Walk_Left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8v3v2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7j7hh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6c01h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17yx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmtdk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mh5dq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6j02g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qofq5")
+}],
+"loop": 1,
+"name": &"Walk_Right",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=2077378094]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=653942272]
+position = Vector2(156, 186)
+scale = Vector2(0.59958506, 0.59958506)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+animation = &"Idle"
+frame = 2
+frame_progress = 0.38557768
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=961970752]
+polygon = PackedVector2Array(211, 235, 215, 229, 225, 225, 232, 213, 222, 200, 226, 188, 226, 176, 233, 164, 236, 151, 221, 130, 213, 135, 214, 145, 204, 139, 197, 142, 186, 138, 177, 137, 170, 142, 169, 151, 163, 142, 155, 134, 151, 130, 146, 135, 143, 147, 142, 152, 132, 152, 131, 155, 128, 163, 132, 171, 137, 177, 133, 178, 128, 181, 128, 186, 131, 191, 137, 196, 143, 196, 144, 198, 140, 201, 145, 206, 142, 213, 147, 224, 154, 230, 162, 230, 162, 234, 163, 235, 186, 236, 189, 224, 191, 224, 192, 234, 197, 237)

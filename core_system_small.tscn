@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://b1ujidpxfxy8c"]
+
+[ext_resource type="Texture2D" uid="uid://delgtspxmyieu" path="res://assets/Neon Terminal Activation Sprite Sheet.png" id="1_gy38l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gy38l"]
+atlas = ExtResource("1_gy38l")
+region = Rect2(0, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jiek8"]
+atlas = ExtResource("1_gy38l")
+region = Rect2(384, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqnuf"]
+atlas = ExtResource("1_gy38l")
+region = Rect2(768, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rh53g"]
+atlas = ExtResource("1_gy38l")
+region = Rect2(1152, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ym32g"]
+atlas = ExtResource("1_gy38l")
+region = Rect2(0, 512, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gcn3v"]
+atlas = ExtResource("1_gy38l")
+region = Rect2(384, 512, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjl62"]
+atlas = ExtResource("1_gy38l")
+region = Rect2(768, 512, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bola"]
+atlas = ExtResource("1_gy38l")
+region = Rect2(1152, 512, 384, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gy38l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jiek8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bqnuf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rh53g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ym32g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gcn3v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjl62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0bola")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=1804510501]
+position = Vector2(75.5, 109.666664)
+scale = Vector2(0.10677082, 0.10677083)
+sprite_frames = SubResource("SpriteFrames_xrivr")
