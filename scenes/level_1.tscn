@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://dcrblhrwfc1uf" path="res://scenes/heartcrystal.tscn" id="17_x2xxo"]
 [ext_resource type="Script" uid="uid://dy8aualphchf6" path="res://scripts/heartcrystal.gd" id="18_2cbcq"]
 [ext_resource type="PackedScene" uid="uid://c55o7ncyhmdfb" path="res://scenes/player_hud.tscn" id="19_2cbcq"]
+[ext_resource type="PackedScene" uid="uid://du2bcn71h7e17" path="res://scenes/GameOver.tscn" id="20_isj1j"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bswci"]
 texture = ExtResource("1_014kd")
@@ -27139,5 +27140,8 @@ script = ExtResource("18_2cbcq")
 position = Vector2(173, 290)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("18_2cbcq")
+
+[node name="GameOver" parent="." unique_id=396487534 instance=ExtResource("20_isj1j")]
+visible = false
 
 [connection signal="pressed" from="QuizLayer/QuizPopup/CloseButton" to="QuizLayer/QuizPopup" method="_on_close_button_pressed"]

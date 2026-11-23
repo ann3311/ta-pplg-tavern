@@ -254,6 +254,15 @@ animations = [{
 radius = 20.5
 height = 64.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_luq1j"]
+bg_color = Color(0.22352941, 0.1764706, 0.16078432, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tq7n6"]
+bg_color = Color(0.33333334, 0.8392157, 0.41960785, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vw3q3"]
+size = Vector2(51, 62.5)
+
 [node name="EnemyLevel2" type="CharacterBody2D" unique_id=1042654449]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1950429771 groups=["Enemy2"]]
@@ -263,5 +272,23 @@ sprite_frames = SubResource("SpriteFrames_xrivr")
 animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=220035415]
-position = Vector2(79.5, 116)
+position = Vector2(87, 116)
 shape = SubResource("CapsuleShape2D_g2hoc")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1032346849]
+offset_left = 61.0
+offset_top = 71.0
+offset_right = 112.0
+offset_bottom = 78.0
+theme_override_styles/background = SubResource("StyleBoxFlat_luq1j")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tq7n6")
+max_value = 3.0
+value = 3.0
+show_percentage = false
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=948826783]
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1073859708]
+position = Vector2(86.5, 113.75)
+shape = SubResource("RectangleShape2D_vw3q3")

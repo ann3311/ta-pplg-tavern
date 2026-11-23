@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://b58uwhmbksymr" path="res://assets/bg quiz lv2.png" id="16_7qsfm"]
 [ext_resource type="FontFile" uid="uid://bdkggp3nixh05" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="17_bv48q"]
 [ext_resource type="Script" uid="uid://djffqqy4w64jq" path="res://scripts/exit_level2.gd" id="18_7qsfm"]
+[ext_resource type="PackedScene" uid="uid://du2bcn71h7e17" path="res://scenes/GameOver.tscn" id="18_bv48q"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nmjpi"]
 texture = ExtResource("1_jm1iu")
@@ -45439,19 +45440,19 @@ collision_layer = 5
 motion_mode = 1
 script = ExtResource("10_hey2k")
 
-[node name="EnemyLevel3" parent="." unique_id=1170214807 instance=ExtResource("9_que50")]
+[node name="EnemyLevel3" parent="." unique_id=1170214807 groups=["Enemy2"] instance=ExtResource("9_que50")]
 position = Vector2(351, 212)
 scale = Vector2(0.6, 0.6)
 motion_mode = 1
 script = ExtResource("10_hey2k")
 
-[node name="EnemyLevel4" parent="." unique_id=1759307548 instance=ExtResource("9_que50")]
+[node name="EnemyLevel4" parent="." unique_id=1759307548 groups=["Enemy2"] instance=ExtResource("9_que50")]
 position = Vector2(523, 12)
 scale = Vector2(0.6, 0.6)
 motion_mode = 1
 script = ExtResource("10_hey2k")
 
-[node name="EnemyLevel5" parent="." unique_id=1375240599 instance=ExtResource("9_que50")]
+[node name="EnemyLevel5" parent="." unique_id=1375240599 groups=["Enemy2"] instance=ExtResource("9_que50")]
 position = Vector2(241, 16)
 scale = Vector2(0.6, 0.6)
 motion_mode = 1
@@ -45546,6 +45547,7 @@ script = ExtResource("14_guvtl")
 [node name="QuizLayer" type="CanvasLayer" parent="." unique_id=592862733]
 
 [node name="QuizPopup" type="Control" parent="QuizLayer" unique_id=2054502087]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -45670,6 +45672,9 @@ text = "False"
 
 [node name="NextButton" type="Button" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer" unique_id=1389136448]
 layout_mode = 2
+
+[node name="GameOver" parent="." unique_id=396487534 instance=ExtResource("18_bv48q")]
+visible = false
 
 [node name="ExitDoor" type="Area2D" parent="." unique_id=950014283]
 position = Vector2(250, 100)

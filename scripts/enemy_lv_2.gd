@@ -1,18 +1,31 @@
 extends CharacterBody2D
 
-@export var hp: int = 3
+@export var max_health: int = 30            # BARU: menggantikan hp
+@export var damage_per_hit: int = 10        # BARU: HP enemy berkurang tiap kena serangan
 @export var jarak_serang: float = 60.0
 @export var sprite_asli_hadap_kanan: bool = true
+@export var damage_to_player: int = 10
+@export var cooldown_serang: float = 1.0
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@onready var health_bar: ProgressBar = $HealthBar   # BARU
 
+var current_health: int                     # BARU
 var player: Node2D = null
 var sudah_mati: bool = false
+var bisa_menyerang: bool = true
 
 func _ready() -> void:
 	add_to_group("enemy")
 	player = get_tree().get_first_node_in_group("player")
 	anim.play("idle")
+
+	# BARU: setup Health Bar
+	current_health = max_health
+	health_bar.min_value = 0
+	health_bar.max_value = max_health
+	health_bar.value = current_health
+	health_bar.show_percentage = false
 
 func _physics_process(_delta: float) -> void:
 	if sudah_mati:
@@ -29,21 +42,35 @@ func _physics_process(_delta: float) -> void:
 		anim.flip_h = (not player_di_kanan) if sprite_asli_hadap_kanan else player_di_kanan
 		if anim.animation != "attack":
 			anim.play("attack")
+
+		if bisa_menyerang:
+			serang_player()
 	else:
 		if anim.animation != "idle":
 			anim.play("idle")
 
-func take_damage(jumlah: int = 1) -> void:
+func serang_player() -> void:
+	if not is_instance_valid(player):
+		return
+	if not player.has_method("kurangi_energy"):
+		return
+
+	bisa_menyerang = false
+	player.kurangi_energy(damage_to_player)
+
+	await get_tree().create_timer(cooldown_serang).timeout
+	bisa_menyerang = true
+
+func take_damage(_jumlah: int = 1) -> void:
 	if sudah_mati:
 		return
 
-	hp -= jumlah
-	print("Enemy terkena serangan! HP Enemy: ", hp)
+	# BARU: pakai damage_per_hit, bukan angka dari sihir
+	current_health = max(current_health - damage_per_hit, 0)
+	health_bar.value = current_health
+	print("Enemy terkena serangan! HP Enemy: ", current_health)
 
-	if hp <= 0:
+	if current_health <= 0:
 		sudah_mati = true
 		print("ENEMY MATI!")
 		queue_free()
-		return
-
-	#
