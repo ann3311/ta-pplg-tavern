@@ -1,4 +1,3 @@
-
 extends Control
 
 # =================================
@@ -39,6 +38,8 @@ var current_machine: Area2D = null
 
 var awaiting_close = false
 var answer_processing = false
+
+var player: CharacterBody2D = null
 
 
 # =================================
@@ -117,7 +118,7 @@ var questions = [
 	{
 		"title": "Isi Output",
 		"code": "int a = 8;\nint b = 12;\ncout << (a != b);",
-		"question": "Tuliskan hasil output program tersebut!",
+		"question": "Tuliskan hasil output progrfam tersebut!",
 		"type": "input",
 		"correct": "1"
 	},
@@ -167,6 +168,11 @@ func _ready():
 		close_button.pressed.connect(_on_close_button_pressed)
 
 	print("QUIZ POPUP SIAP!")
+	
+	player = get_tree().current_scene.get_node_or_null("Player")
+
+	if player == null:
+		print("ERROR: NODE PLAYER TIDAK DITEMUKAN!")
 
 
 # =================================
@@ -345,7 +351,7 @@ func submit_answer():
 	else:
 
 		# JAWABAN SALAH
-		feedback_label.text = "JAWABAN SALAH! COBA LAGI."
+		feedback_label.text = "JAWABAN SALAH! -1 LIFE"
 
 		feedback_label.add_theme_color_override(
 			"font_color",
@@ -356,11 +362,30 @@ func submit_answer():
 
 		print("JAWABAN SALAH!")
 
+		# KURANGI 1 NYAWA PLAYER
+		if is_instance_valid(player):
+			player.kurangi_lives(1)
+
+			# Jika nyawa habis, tutup popup (game over ditangani player.mati())
+			if player.current_lives <= 0:
+
+				answer_processing = true  # cegah klik jawaban lagi
+
+				hide()
+
+				feedback_label.hide()
+
+				current_machine = null
+
+				return
+		else:
+			print("ERROR: PLAYER TIDAK DITEMUKAN!")
+
+		# Jika tipe soal input, kosongkan jawaban
 		if q["type"] == "input":
 
 			answer_input.clear()
 			answer_input.grab_focus()
-
 
 # =================================
 # TAMPILAN JAWABAN BENAR
@@ -448,8 +473,8 @@ func _on_next_button_pressed():
 # TOMBOL CLOSE
 # =================================
 
-func _on_close_button_pressed():
-
+func _on_close_button_pressed() -> void:
+	
 	hide()
 
 	awaiting_close = false
@@ -458,3 +483,4 @@ func _on_close_button_pressed():
 	current_machine = null
 
 	feedback_label.hide()
+	pass # Replace with function body.

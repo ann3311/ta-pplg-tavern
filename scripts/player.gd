@@ -153,9 +153,15 @@ func tambah_lives(jumlah: int) -> void:
 
 func mati() -> void:
 	print("GAME OVER! Lives mencapai 0.")
-	# Kamu bisa tambahkan logika pindah ke scene Game Over di sini
-	# get_tree().change_scene_to_file("res://scenes/game_over.tscn")
+	can_move = false
+	velocity = Vector2.ZERO
 
+	var game_over = get_tree().current_scene.find_child("GameOver", true, false)
+
+	if game_over:
+		game_over.show_game_over()
+	else:
+		print("ERROR: NODE GAMEOVER TIDAK DITEMUKAN!")
 
 # ==========================================
 # FUNGSI PENDUKUNG

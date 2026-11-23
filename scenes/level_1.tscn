@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://dcrblhrwfc1uf" path="res://scenes/heartcrystal.tscn" id="17_x2xxo"]
 [ext_resource type="Script" uid="uid://dy8aualphchf6" path="res://scripts/heartcrystal.gd" id="18_2cbcq"]
 [ext_resource type="PackedScene" uid="uid://c55o7ncyhmdfb" path="res://scenes/player_hud.tscn" id="19_2cbcq"]
+[ext_resource type="PackedScene" uid="uid://du2bcn71h7e17" path="res://scenes/GameOver.tscn" id="20_isj1j"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bswci"]
 texture = ExtResource("1_014kd")
@@ -26927,9 +26928,12 @@ scale = Vector2(5.8403044, 5.8403025)
 position = Vector2(171, 214)
 shape = SubResource("RectangleShape2D_v0s4m")
 
+[node name="PlayerHud" parent="." unique_id=1126313705 instance=ExtResource("19_2cbcq")]
+
 [node name="QuizLayer" type="CanvasLayer" parent="." unique_id=501410567]
 
 [node name="QuizPopup" type="Control" parent="QuizLayer" unique_id=1323856017]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -26955,13 +26959,11 @@ texture = ExtResource("11_go7sj")
 expand_mode = 1
 
 [node name="CloseButton" type="Button" parent="QuizLayer/QuizPopup" unique_id=461330005]
-unique_name_in_owner = true
 layout_mode = 1
 offset_left = 55.0
 offset_top = 50.0
 offset_right = 105.0
 offset_bottom = 100.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
@@ -27139,6 +27141,7 @@ position = Vector2(173, 290)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("18_2cbcq")
 
-[node name="PlayerHud" parent="." unique_id=1126313705 instance=ExtResource("19_2cbcq")]
+[node name="GameOver" parent="." unique_id=396487534 instance=ExtResource("20_isj1j")]
+visible = false
 
 [connection signal="pressed" from="QuizLayer/QuizPopup/CloseButton" to="QuizLayer/QuizPopup" method="_on_close_button_pressed"]

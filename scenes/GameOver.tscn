@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://du2bcn71h7e17"]
+
+[ext_resource type="Script" uid="uid://bexy6smyatj7m" path="res://scripts/game_over.gd" id="1_4noiy"]
+[ext_resource type="FontFile" uid="uid://bdkggp3nixh05" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_gijjb"]
+[ext_resource type="Texture2D" uid="uid://cw1j1garjtabp" path="res://assets/button_retry.png" id="3_4noiy"]
+[ext_resource type="Texture2D" uid="uid://dkkcp3pih5rta" path="res://assets/button_exit.png" id="4_0winm"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=396487534]
+process_mode = 2
+script = ExtResource("1_4noiy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2084257653]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.056291588, 0.056291603, 0.056291595, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2007334682]
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -705.0
+offset_top = -85.0
+offset_right = 688.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.0035598, 0.99536985)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=179532933]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=939493700]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_gijjb")
+theme_override_font_sizes/font_size = 26
+text = "GAME OVER"
+
+[node name="RetryButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=386180639]
+custom_minimum_size = Vector2(220, 60)
+layout_mode = 2
+texture_normal = ExtResource("3_4noiy")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ExitButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1701490844]
+custom_minimum_size = Vector2(200, 47)
+layout_mode = 2
+texture_normal = ExtResource("4_0winm")
+ignore_texture_size = true
+stretch_mode = 5
