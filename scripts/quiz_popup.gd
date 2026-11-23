@@ -447,8 +447,8 @@ func _on_next_button_pressed():
 # TOMBOL CLOSE
 # =================================
 
-func _on_close_button_pressed():
-
+func _on_close_button_pressed() -> void:
+	
 	hide()
 
 	awaiting_close = false
@@ -457,3 +457,4 @@ func _on_close_button_pressed():
 	current_machine = null
 
 	feedback_label.hide()
+	pass # Replace with function body.
