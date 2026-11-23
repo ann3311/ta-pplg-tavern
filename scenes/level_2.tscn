@@ -45411,13 +45411,22 @@ scale = Vector2(0.18, 0.18)
 position = Vector2(388.00003, 234.99998)
 scale = Vector2(0.18, 0.18)
 
+[node name="Area2D" parent="MesinTransaksi2" index="0" unique_id=110754377]
+nomor_soal = 5
+
 [node name="MesinTransaksi3" parent="." unique_id=2084856909 instance=ExtResource("7_y0kc7")]
 position = Vector2(570, 44.99997)
 scale = Vector2(0.18, 0.18)
 
+[node name="Area2D" parent="MesinTransaksi3" index="0" unique_id=110754377]
+nomor_soal = 6
+
 [node name="MesinTransaksi4" parent="." unique_id=987759188 instance=ExtResource("7_y0kc7")]
 position = Vector2(303.99997, 37)
 scale = Vector2(0.18, 0.18)
+
+[node name="Area2D" parent="MesinTransaksi4" index="0" unique_id=110754377]
+nomor_soal = 7
 
 [node name="Pintu" parent="." unique_id=1517887492 instance=ExtResource("4_eqxsl")]
 position = Vector2(466, 175)
@@ -45537,7 +45546,6 @@ script = ExtResource("14_guvtl")
 [node name="QuizLayer" type="CanvasLayer" parent="." unique_id=592862733]
 
 [node name="QuizPopup" type="Control" parent="QuizLayer" unique_id=2054502087]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -45678,3 +45686,8 @@ position = Vector2(-106, -45)
 shape = SubResource("RectangleShape2D_ql73s")
 
 [connection signal="pressed" from="QuizLayer/QuizPopup/CloseButton" to="QuizLayer/QuizPopup" method="_on_close_button_pressed"]
+
+[editable path="MesinTransaksi"]
+[editable path="MesinTransaksi2"]
+[editable path="MesinTransaksi3"]
+[editable path="MesinTransaksi4"]
