@@ -62,6 +62,7 @@ var questions = [
 	# ===== LEVEL 1: THE BROKEN POTION MACHINE =====
 
 	{
+		"title": "Hitung Output",
 		"code": "int a = 10;\nint b = 3;\ncout << a % b + 5;",
 		"question": "Berapakah output program tersebut?",
 		"type": "multiple",
