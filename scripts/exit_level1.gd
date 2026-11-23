@@ -237,7 +237,10 @@ func buka_pintu() -> void:
 
 	print("PINTU BERHASIL DIBUKA!")
 
-	# Pindah ke Main Menu setelah pintu terbuka
+	# Catat level 1 selesai -> level 2 kebuka
+	Global.selesaikan_level(1)
+
+	# Pindah ke Select Level setelah pintu terbuka
 	get_tree().change_scene_to_file(
 		"res://scenes/select_level.tscn"
 	)

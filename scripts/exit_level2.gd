@@ -186,5 +186,7 @@ func buka_pintu() -> void:
 
 	print("SEMUA MISI BERHASIL DISELESAIKAN!")
 	print("MEMBUKA EXIT DOOR...")
+	
+	Global.selesaikan_level(2)
 
 	get_tree().change_scene_to_file("res://scenes/select_level.tscn")
