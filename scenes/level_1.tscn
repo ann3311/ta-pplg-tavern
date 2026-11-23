@@ -26930,7 +26930,6 @@ shape = SubResource("RectangleShape2D_v0s4m")
 [node name="QuizLayer" type="CanvasLayer" parent="." unique_id=501410567]
 
 [node name="QuizPopup" type="Control" parent="QuizLayer" unique_id=1323856017]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -26956,11 +26955,13 @@ texture = ExtResource("11_go7sj")
 expand_mode = 1
 
 [node name="CloseButton" type="Button" parent="QuizLayer/QuizPopup" unique_id=461330005]
+unique_name_in_owner = true
 layout_mode = 1
 offset_left = 55.0
 offset_top = 50.0
 offset_right = 105.0
 offset_bottom = 100.0
+mouse_filter = 2
 theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)

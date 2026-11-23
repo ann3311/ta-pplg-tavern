@@ -52,6 +52,7 @@ var questions = [
 		"question": "\"Output dari program tersebut adalah 7.\"\nApakah pernyataan tersebut benar atau salah?",
 		"type": "true_false",
 		"correct": "Benar"
+		
 	}
 ]
 
