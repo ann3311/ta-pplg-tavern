@@ -9,6 +9,7 @@ var door_opened: bool = false
 var locked_popup: PanelContainer
 var locked_popup_label: Label
 var popup_showing: bool = false
+const POPPINS_BOLD: FontFile = preload("res://assets/fonts/Poppins-Bold.ttf")
 
 
 func _ready() -> void:
@@ -96,7 +97,8 @@ func setup_locked_popup() -> void:
 		Color("#F5D58A")
 	)
 
-	locked_popup_label.add_theme_font_size_override("font_size", 16)
+	locked_popup_label.add_theme_font_override("font", POPPINS_BOLD)
+	locked_popup_label.add_theme_font_size_override("font_size", 18)
 	locked_popup_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	locked_popup.add_child(locked_popup_label)

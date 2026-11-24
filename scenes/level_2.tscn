@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b3lg4t3gu6o02" path="res://scenes/Player.tscn" id="3_pbc48"]
 [ext_resource type="PackedScene" uid="uid://d1gee54uww500" path="res://scenes/pintu.tscn" id="4_eqxsl"]
 [ext_resource type="PackedScene" uid="uid://tuty778e3ejx" path="res://scenes/mesin_transaksi.tscn" id="7_y0kc7"]
+[ext_resource type="FontFile" uid="uid://b0dtwqrvqfqom" path="res://assets/fonts/Poppins-Bold.ttf" id="8_k22d5"]
 [ext_resource type="PackedScene" uid="uid://ca1y6mmo4kjcg" path="res://scenes/enemy_lv2.tscn" id="9_que50"]
 [ext_resource type="Script" uid="uid://c8svxdvs0bu8l" path="res://scripts/enemy_lv_2.gd" id="10_hey2k"]
 [ext_resource type="PackedScene" uid="uid://dy7hj3yqgtxeu" path="res://scenes/coin.tscn" id="11_hey2k"]
@@ -45408,12 +45409,18 @@ tile_set = SubResource("TileSet_njqwk")
 position = Vector2(59, 210.99998)
 scale = Vector2(0.18, 0.18)
 
+[node name="InteractPrompt" parent="MesinTransaksi/Area2D" parent_id_path=PackedInt32Array(1915726969, 110754377) index="1" unique_id=1358965408]
+theme_override_fonts/font = ExtResource("8_k22d5")
+
 [node name="MesinTransaksi2" parent="." unique_id=942923812 instance=ExtResource("7_y0kc7")]
 position = Vector2(388.00003, 234.99998)
 scale = Vector2(0.18, 0.18)
 
 [node name="Area2D" parent="MesinTransaksi2" index="0" unique_id=110754377]
 nomor_soal = 5
+
+[node name="InteractPrompt" parent="MesinTransaksi2/Area2D" index="1" unique_id=1358965408]
+theme_override_fonts/font = ExtResource("8_k22d5")
 
 [node name="MesinTransaksi3" parent="." unique_id=2084856909 instance=ExtResource("7_y0kc7")]
 position = Vector2(570, 44.99997)
@@ -45422,12 +45429,18 @@ scale = Vector2(0.18, 0.18)
 [node name="Area2D" parent="MesinTransaksi3" index="0" unique_id=110754377]
 nomor_soal = 6
 
+[node name="InteractPrompt" parent="MesinTransaksi3/Area2D" index="1" unique_id=1358965408]
+theme_override_fonts/font = ExtResource("8_k22d5")
+
 [node name="MesinTransaksi4" parent="." unique_id=987759188 instance=ExtResource("7_y0kc7")]
 position = Vector2(303.99997, 37)
 scale = Vector2(0.18, 0.18)
 
 [node name="Area2D" parent="MesinTransaksi4" index="0" unique_id=110754377]
 nomor_soal = 7
+
+[node name="InteractPrompt" parent="MesinTransaksi4/Area2D" index="1" unique_id=1358965408]
+theme_override_fonts/font = ExtResource("8_k22d5")
 
 [node name="Pintu" parent="." unique_id=1517887492 instance=ExtResource("4_eqxsl")]
 position = Vector2(466, 175)
@@ -45685,6 +45698,7 @@ offset_left = -152.0
 offset_top = -28.0
 offset_right = -112.0
 offset_bottom = -5.0
+theme_override_fonts/font = ExtResource("17_bv48q")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor" unique_id=1444390034]
 position = Vector2(-106, -45)

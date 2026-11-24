@@ -14,12 +14,14 @@
 [ext_resource type="Script" uid="uid://d0y15h2b8d4b8" path="res://scripts/quiz_popup.gd" id="10_2os1m"]
 [ext_resource type="Texture2D" uid="uid://lnbn7joont24" path="res://assets/background kuis.png" id="11_go7sj"]
 [ext_resource type="Texture2D" uid="uid://rucwii0tcstv" path="res://assets/animations/doors-d1-opening-h.png" id="12_6dial"]
+[ext_resource type="FontFile" uid="uid://b0dtwqrvqfqom" path="res://assets/fonts/Poppins-Bold.ttf" id="13_so66j"]
 [ext_resource type="PackedScene" uid="uid://dy7hj3yqgtxeu" path="res://scenes/coin.tscn" id="14_2aecg"]
 [ext_resource type="PackedScene" uid="uid://dsyjv3cgggns1" path="res://scenes/crystal.tscn" id="16_7nomh"]
 [ext_resource type="PackedScene" uid="uid://dcrblhrwfc1uf" path="res://scenes/heartcrystal.tscn" id="17_x2xxo"]
 [ext_resource type="Script" uid="uid://dy8aualphchf6" path="res://scripts/heartcrystal.gd" id="18_2cbcq"]
 [ext_resource type="PackedScene" uid="uid://c55o7ncyhmdfb" path="res://scenes/player_hud.tscn" id="19_2cbcq"]
 [ext_resource type="PackedScene" uid="uid://du2bcn71h7e17" path="res://scenes/GameOver.tscn" id="20_isj1j"]
+[ext_resource type="Texture2D" uid="uid://cyeqspamjvux5" path="res://assets/button_back.png" id="22_tr1x6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bswci"]
 texture = ExtResource("1_014kd")
@@ -26838,6 +26840,7 @@ offset_right = 303.6958
 offset_bottom = 122.64624
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("13_so66j")
 
 [node name="CollisionMesin1" type="StaticBody2D" parent="mesinpotion" unique_id=285283077]
 position = Vector2(-992.8518, -1197.262)
@@ -26865,6 +26868,7 @@ shape = SubResource("RectangleShape2D_ql73s")
 [node name="InteractPrompt" type="Label" parent="mesinpotion2/Area2D" unique_id=1669701102]
 offset_right = 40.0
 offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("13_so66j")
 
 [node name="CollisionMesin1" type="StaticBody2D" parent="mesinpotion2" unique_id=1247522443]
 position = Vector2(-992.8518, -1197.262)
@@ -26892,6 +26896,7 @@ shape = SubResource("RectangleShape2D_ql73s")
 [node name="InteractPrompt" type="Label" parent="mesinpotion3/Area2D" unique_id=522823610]
 offset_right = 40.0
 offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("13_so66j")
 
 [node name="CollisionMesin1" type="StaticBody2D" parent="mesinpotion3" unique_id=1247993115]
 position = Vector2(-992.8518, -1197.262)
@@ -26919,6 +26924,7 @@ shape = SubResource("RectangleShape2D_ql73s")
 [node name="InteractPrompt" type="Label" parent="mesinpotion4/Area2D" unique_id=45568713]
 offset_right = 40.0
 offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("13_so66j")
 
 [node name="CollisionMesin1" type="StaticBody2D" parent="mesinpotion4" unique_id=979891585]
 position = Vector2(-992.8518, -1197.262)
@@ -27144,4 +27150,18 @@ script = ExtResource("18_2cbcq")
 [node name="GameOver" parent="." unique_id=396487534 instance=ExtResource("20_isj1j")]
 visible = false
 
+[node name="Back" type="TextureButton" parent="." unique_id=92732112]
+anchors_preset = -1
+anchor_left = 0.0078125
+anchor_top = 0.022222223
+anchor_right = 0.0078125
+anchor_bottom = 0.022222223
+offset_left = 483.0
+offset_right = 666.0447
+offset_bottom = 59.0
+texture_normal = ExtResource("22_tr1x6")
+ignore_texture_size = true
+stretch_mode = 0
+
 [connection signal="pressed" from="QuizLayer/QuizPopup/CloseButton" to="QuizLayer/QuizPopup" method="_on_close_button_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
