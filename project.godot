@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="TA PPLG"
-run/main_scene="uid://ds57kqs7nk6kk"
+run/main_scene="uid://whhwsxg8kx4v"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 "<<<<<<<HEAD[autoload]CoinUi"="*uid://x2dqybxs5d1l"
