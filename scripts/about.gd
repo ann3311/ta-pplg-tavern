@@ -1,4 +1,3 @@
-
 extends Control
 
 @onready var profile_popup = $ProfilePopup
@@ -10,7 +9,13 @@ extends Control
 func _ready():
 	profile_popup.hide()
 
+func _play(nama_node: String) -> void:
+	var s = get_node_or_null(nama_node)
+	if s:
+		s.play()
+
 func show_profile(character_name: String, character_nim: String, character_role: String, character_sprite: SpriteFrames, flip_character: bool = false):
+	_play("SfxAvatar")
 	name_label.text = character_name
 	nim_label.text = character_nim
 	role_label.text = character_role
@@ -34,5 +39,7 @@ func _on_dosen_button_pressed():
 func _on_close_button_pressed():
 	profile_popup.hide()
 
-func _on_texture_button_pressed():
+func _on_texture_button_pressed():	
+	_play("SfxBack")
+	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")

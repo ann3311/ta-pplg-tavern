@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c88shr60g551p"
+path="res://.godot/imported/select level.mp3.ogg-4de79abedb4367dd8abc80cc23e0fab4.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/select level.mp3.ogg"
+dest_files=["res://.godot/imported/select level.mp3.ogg-4de79abedb4367dd8abc80cc23e0fab4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
