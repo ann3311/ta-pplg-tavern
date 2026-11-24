@@ -4,7 +4,7 @@ extends CharacterBody2D
 @export var damage_per_hit: int = 10        # BARU: HP enemy berkurang tiap kena serangan
 @export var jarak_serang: float = 60.0
 @export var sprite_asli_hadap_kanan: bool = true
-@export var damage_to_player: int = 10
+@export var damage_to_player: int = 20
 @export var cooldown_serang: float = 1.0
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D

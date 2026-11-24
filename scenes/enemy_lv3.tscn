@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b4segjckunnn0"]
 
+[ext_resource type="Script" uid="uid://cs46q3e5lav07" path="res://scripts/enemy_lv_3.gd" id="1_tl44j"]
 [ext_resource type="Texture2D" uid="uid://cw8si2dgjh60k" path="res://assets/musu level3.png" id="1_yabxy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yabxy"]
@@ -188,7 +189,17 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yabxy"]
+bg_color = Color(0.22352941, 0.1764706, 0.16078432, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tl44j"]
+bg_color = Color(0.33333334, 0.8392157, 0.41960785, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4f8cs"]
+size = Vector2(131.5, 114.25)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=2077378094]
+script = ExtResource("1_tl44j")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=653942272]
 position = Vector2(156, 186)
@@ -200,3 +211,21 @@ frame_progress = 0.38557768
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=961970752]
 polygon = PackedVector2Array(211, 235, 215, 229, 225, 225, 232, 213, 222, 200, 226, 188, 226, 176, 233, 164, 236, 151, 221, 130, 213, 135, 214, 145, 204, 139, 197, 142, 186, 138, 177, 137, 170, 142, 169, 151, 163, 142, 155, 134, 151, 130, 146, 135, 143, 147, 142, 152, 132, 152, 131, 155, 128, 163, 132, 171, 137, 177, 133, 178, 128, 181, 128, 186, 131, 191, 137, 196, 143, 196, 144, 198, 140, 201, 145, 206, 142, 213, 147, 224, 154, 230, 162, 230, 162, 234, 163, 235, 186, 236, 189, 224, 191, 224, 192, 234, 197, 237)
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=343247531]
+offset_left = 117.0
+offset_top = 109.0
+offset_right = 245.0
+offset_bottom = 121.0
+theme_override_styles/background = SubResource("StyleBoxFlat_yabxy")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tl44j")
+max_value = 5.0
+value = 5.0
+show_percentage = false
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1748652711]
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1707897597]
+position = Vector2(181.25, 182.875)
+shape = SubResource("RectangleShape2D_4f8cs")

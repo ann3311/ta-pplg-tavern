@@ -39,19 +39,49 @@ var current_machine: Area2D = null
 var awaiting_close = false
 var answer_processing = false
 
+var popup_session = 0   # penanda sesi popup, mencegah timer nyasar
+
 var player: CharacterBody2D = null
+
+# BARU: untuk animasi feedback
+var feedback_origin: Vector2 = Vector2.ZERO
+var feedback_origin_set: bool = false
+var feedback_tween: Tween = null
 
 
 # =================================
 # UKURAN FONT
 # =================================
 
-const TITLE_FONT_SIZE = 22
+const TITLE_FONT_SIZE = 20
 const QUESTION_FONT_SIZE = 19
 const CODE_FONT_SIZE = 17
 
-const SUCCESS_TITLE_FONT_SIZE = 24
-const SUCCESS_CODE_FONT_SIZE = 20
+const SUCCESS_TITLE_FONT_SIZE = 22
+const SUCCESS_CODE_FONT_SIZE = 19
+
+
+# =================================
+# BARU: PALET WARNA (ubah di sini kalau mau ganti tema)
+# =================================
+
+const COL_BTN_BASE   := Color("#5D4037")   # coklat tua
+const COL_BTN_BORDER := Color("#C69B52")   # emas
+const COL_BTN_TEXT   := Color("#FFF3D6")   # krem terang
+
+const COL_TRUE_BASE  := Color("#3E7C45")   # hijau
+const COL_FALSE_BASE := Color("#A23B3B")   # merah
+
+const COL_NEXT_BASE  := Color("#C69B52")   # emas
+const COL_NEXT_TEXT  := Color("#2B1B12")   # coklat gelap
+
+const COL_OK_BASE    := Color("#2E7D32")
+const COL_OK_BORDER  := Color("#A5D6A7")
+const COL_BAD_BASE   := Color("#B71C1C")
+const COL_BAD_BORDER := Color("#FF8A80")
+
+const BUTTON_FONT_SIZE = 18
+const FEEDBACK_FONT_SIZE = 18
 
 
 # =================================
@@ -118,7 +148,7 @@ var questions = [
 	{
 		"title": "Isi Output",
 		"code": "int a = 8;\nint b = 12;\ncout << (a != b);",
-		"question": "Tuliskan hasil output progrfam tersebut!",
+		"question": "Tuliskan hasil output program tersebut!",
 		"type": "input",
 		"correct": "1"
 	},
@@ -129,9 +159,43 @@ var questions = [
 		"question": "\"Output dari program tersebut adalah 1.\"\nApakah pernyataan tersebut benar atau salah?",
 		"type": "true_false",
 		"correct": "Salah"
-	}
+	},
 
-	# ===== LEVEL 3: THE CORE SYSTEM CHAMBER =====
+
+	# ===== LEVEL 3: LOGIC & OPERATOR MASTER =====
+
+	{
+		"title": "Operator Logika",
+		"code": "int a = 10;\nint b = 5;\nint c = 2;\ncout << (a > b && b > c);",
+		"question": "Berapakah output program tersebut?",
+		"type": "multiple",
+		"answers": ["A. 0", "B. 1", "C. 10", "D. 5"],
+		"correct": "B. 1"
+	},
+
+	{
+		"title": "Lengkapi Operator",
+		"code": "int a = 8;\nint b = 10;\ncout << (a < 5 ___ b > 5);",
+		"question": "Output yang diinginkan adalah 1. Tuliskan operator yang tepat untuk mengisi bagian kosong!",
+		"type": "input",
+		"correct": "||"
+	},
+
+	{
+		"title": "Isi Output",
+		"code": "int x = 6;\nint y = 3;\ncout << (x * 2 >= y + 9);",
+		"question": "Tuliskan hasil output program tersebut!",
+		"type": "input",
+		"correct": "1"
+	},
+
+	{
+		"title": "Benar atau Salah?",
+		"code": "int a = 5;\nint b = 8;\ncout << !(a > b);",
+		"question": "\"Output dari program tersebut adalah 0.\"\nApakah pernyataan tersebut benar atau salah?",
+		"type": "true_false",
+		"correct": "Salah"
+	}
 
 ]
 
@@ -167,8 +231,12 @@ func _ready():
 	if not close_button.pressed.is_connected(_on_close_button_pressed):
 		close_button.pressed.connect(_on_close_button_pressed)
 
+	# BARU: percantik tampilan
+	reset_button_styles()
+	style_input(false)
+
 	print("QUIZ POPUP SIAP!")
-	
+
 	player = get_tree().current_scene.get_node_or_null("Player")
 
 	if player == null:
@@ -176,20 +244,166 @@ func _ready():
 
 
 # =================================
-# RESET UKURAN FONT
+# BARU: FUNGSI STYLING
 # =================================
+
+func make_box(bg: Color, border: Color, radius: int = 10, border_w: int = 3) -> StyleBoxFlat:
+
+	var s := StyleBoxFlat.new()
+
+	s.bg_color = bg
+	s.border_color = border
+	s.set_border_width_all(border_w)
+	s.set_corner_radius_all(radius)
+
+	s.content_margin_left = 14
+	s.content_margin_right = 14
+	s.content_margin_top = 8
+	s.content_margin_bottom = 8
+
+	s.shadow_color = Color(0, 0, 0, 0.35)
+	s.shadow_size = 4
+	s.shadow_offset = Vector2(0, 3)
+
+	return s
+
+
+func style_button(btn: Button, base: Color, border: Color, text_color: Color):
+
+	btn.add_theme_stylebox_override("normal", make_box(base, border))
+	btn.add_theme_stylebox_override("hover", make_box(base.lightened(0.18), border.lightened(0.25)))
+	btn.add_theme_stylebox_override("pressed", make_box(base.darkened(0.2), border))
+	btn.add_theme_stylebox_override("disabled", make_box(base.darkened(0.4), border.darkened(0.4)))
+	btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+
+	btn.add_theme_color_override("font_color", text_color)
+	btn.add_theme_color_override("font_hover_color", text_color)
+	btn.add_theme_color_override("font_pressed_color", text_color)
+	btn.add_theme_color_override("font_focus_color", text_color)
+
+	btn.add_theme_font_size_override("font_size", BUTTON_FONT_SIZE)
+
+	btn.custom_minimum_size.y = 44
+	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+
+# Kembalikan semua tombol ke warna normal
+func reset_button_styles():
+
+	for btn in [answer_a, answer_b, answer_c, answer_d]:
+		style_button(btn, COL_BTN_BASE, COL_BTN_BORDER, COL_BTN_TEXT)
+
+	style_button(button_true, COL_TRUE_BASE, COL_OK_BORDER, Color.WHITE)
+	style_button(button_false, COL_FALSE_BASE, COL_BAD_BORDER, Color.WHITE)
+
+	style_button(next_button, COL_NEXT_BASE, Color("#F5D58A"), COL_NEXT_TEXT)
+
+
+func style_input(is_error: bool):
+
+	var border = COL_BAD_BORDER if is_error else COL_BTN_BORDER
+	var bg = Color("#FFF3D6")
+
+	if is_error:
+		bg = Color("#FFD9D6")
+
+	var normal = make_box(bg, border, 8, 3)
+	var focus = make_box(bg, border.lightened(0.2), 8, 3)
+
+	answer_input.add_theme_stylebox_override("normal", normal)
+	answer_input.add_theme_stylebox_override("focus", focus)
+
+	answer_input.add_theme_color_override("font_color", Color("#3E2723"))
+	answer_input.add_theme_color_override("font_placeholder_color", Color("#8D6E63"))
+	answer_input.add_theme_color_override("caret_color", Color("#3E2723"))
+	answer_input.add_theme_font_size_override("font_size", BUTTON_FONT_SIZE)
+
+	answer_input.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	answer_input.custom_minimum_size.y = 44
+
+
+# Cari tombol berdasarkan teks jawaban yang dipilih
+func get_answer_button(answer: String) -> Button:
+
+	for btn in [answer_a, answer_b, answer_c, answer_d]:
+		if btn.text == answer:
+			return btn
+
+	if answer == "Benar":
+		return button_true
+
+	if answer == "Salah":
+		return button_false
+
+	return null
+
+
+# Warnai tombol yang dipilih: hijau (benar) atau merah (salah)
+func mark_button(btn: Button, is_correct: bool):
+
+	if btn == null:
+		return
+
+	if is_correct:
+		style_button(btn, COL_OK_BASE, COL_OK_BORDER, Color.WHITE)
+	else:
+		style_button(btn, COL_BAD_BASE, COL_BAD_BORDER, Color.WHITE)
+
+
+# Tampilkan feedback berupa panel berwarna
+func show_feedback(text: String, is_correct: bool):
+
+	if not feedback_origin_set:
+		feedback_origin = feedback_label.position
+		feedback_origin_set = true
+
+	if feedback_tween:
+		feedback_tween.kill()
+
+	var bg = COL_OK_BASE if is_correct else COL_BAD_BASE
+	var border = COL_OK_BORDER if is_correct else COL_BAD_BORDER
+
+	feedback_label.text = text
+	feedback_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	feedback_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
+	feedback_label.add_theme_stylebox_override("normal", make_box(bg, border, 10, 3))
+	feedback_label.add_theme_color_override("font_color", Color.WHITE)
+	feedback_label.add_theme_font_size_override("font_size", FEEDBACK_FONT_SIZE)
+
+	feedback_label.position = feedback_origin
+	feedback_label.modulate.a = 0.0
+	feedback_label.show()
+
+	feedback_tween = create_tween()
+	feedback_tween.tween_property(feedback_label, "modulate:a", 1.0, 0.15)
+
+	# Getar kalau salah
+	if not is_correct:
+		var ox = feedback_origin.x
+		feedback_tween.tween_property(feedback_label, "position:x", ox + 8, 0.05)
+		feedback_tween.tween_property(feedback_label, "position:x", ox - 8, 0.05)
+		feedback_tween.tween_property(feedback_label, "position:x", ox + 5, 0.05)
+		feedback_tween.tween_property(feedback_label, "position:x", ox, 0.05)
+
+
+# =================================
+# ATUR UKURAN FONT (SEMUA VARIAN)
+# =================================
+
+func apply_font_size(label: RichTextLabel, size: int):
+
+	label.add_theme_font_size_override("normal_font_size", size)
+	label.add_theme_font_size_override("bold_font_size", size)
+	label.add_theme_font_size_override("italics_font_size", size)
+	label.add_theme_font_size_override("bold_italics_font_size", size)
+	label.add_theme_font_size_override("mono_font_size", size)
+
 
 func reset_font_size():
 
-	question_label.add_theme_font_size_override(
-		"normal_font_size",
-		QUESTION_FONT_SIZE
-	)
-
-	code_label.add_theme_font_size_override(
-		"normal_font_size",
-		CODE_FONT_SIZE
-	)
+	apply_font_size(question_label, QUESTION_FONT_SIZE)
+	apply_font_size(code_label, CODE_FONT_SIZE)
 
 
 # =================================
@@ -203,6 +417,8 @@ func show_question(question_index: int, machine: Area2D):
 		print("ERROR: Nomor soal tidak tersedia: ", question_index)
 
 		return
+
+	popup_session += 1
 
 	current_question = question_index
 	current_machine = machine
@@ -227,6 +443,10 @@ func show_current_question():
 
 	feedback_label.hide()
 
+	# BARU: reset warna tombol & kolom isian tiap soal
+	reset_button_styles()
+	style_input(false)
+
 	# RESET FONT SETIAP MEMBUKA SOAL
 	reset_font_size()
 
@@ -236,7 +456,7 @@ func show_current_question():
 
 	# JUDUL DAN PERTANYAAN
 	question_label.text = (
-        "[center]"
+		"[center]"
 		+ "[color=#3E2723]"
 		+ "[font_size=" + str(TITLE_FONT_SIZE) + "]"
 		+ "[b]" + q["title"] + "[/b]"
@@ -328,15 +548,11 @@ func submit_answer():
 
 		answer_processing = true
 
+		var session = popup_session
+
 		# JAWABAN BENAR
-		feedback_label.text = "JAWABAN BENAR!"
-
-		feedback_label.add_theme_color_override(
-			"font_color",
-			Color("#4CAF50")
-		)
-
-		feedback_label.show()
+		show_feedback("✔  JAWABAN BENAR!", true)   # DIUBAH
+		mark_button(get_answer_button(selected_answer), true)   # BARU
 
 		print("JAWABAN BENAR!")
 
@@ -346,19 +562,20 @@ func submit_answer():
 		if not is_inside_tree():
 			return
 
+		# batalkan kalau popup sudah ditutup/dibuka ulang saat menunggu
+		if session != popup_session:
+			return
+
 		show_success()
 
 	else:
 
 		# JAWABAN SALAH
-		feedback_label.text = "JAWABAN SALAH! -1 LIFE"
+		show_feedback("✘  JAWABAN SALAH!  -1 LIFE", false)   # DIUBAH
+		mark_button(get_answer_button(selected_answer), false)   # BARU
 
-		feedback_label.add_theme_color_override(
-			"font_color",
-			Color("#FF5252")
-		)
-
-		feedback_label.show()
+		if q["type"] == "input":
+			style_input(true)   # BARU
 
 		print("JAWABAN SALAH!")
 
@@ -387,6 +604,17 @@ func submit_answer():
 			answer_input.clear()
 			answer_input.grab_focus()
 
+		# BARU: kembalikan warna tombol setelah 0,8 detik supaya bisa mencoba lagi
+		var session_salah = popup_session
+		await get_tree().create_timer(0.8).timeout
+
+		if not is_inside_tree() or session_salah != popup_session or awaiting_close:
+			return
+
+		reset_button_styles()
+		style_input(false)
+
+
 # =================================
 # TAMPILAN JAWABAN BENAR
 # =================================
@@ -398,19 +626,12 @@ func show_success():
 	feedback_label.hide()
 
 	# ATUR UKURAN FONT SUKSES
-	question_label.add_theme_font_size_override(
-		"normal_font_size",
-		SUCCESS_TITLE_FONT_SIZE
-	)
-
-	code_label.add_theme_font_size_override(
-		"normal_font_size",
-		SUCCESS_CODE_FONT_SIZE
-	)
+	apply_font_size(question_label, SUCCESS_TITLE_FONT_SIZE)
+	apply_font_size(code_label, SUCCESS_CODE_FONT_SIZE)
 
 	# JUDUL SUKSES
 	question_label.text = (
-        "[center]"
+		"[center]"
 		+ "[font_size=" + str(SUCCESS_TITLE_FONT_SIZE) + "]"
 		+ "[b][color=#3E2723]YAY! JAWABAN KAMU BENAR![/color][/b]"
 		+ "[/font_size]"
@@ -419,9 +640,9 @@ func show_success():
 
 	question_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
-	# PESAN SUKSES
+	# PESAN SUCCESS
 	code_label.text = (
-        "[center]"
+		"[center]"
 		+ "[font_size=" + str(SUCCESS_CODE_FONT_SIZE) + "]"
 		+ "[color=#3E2723]Mesin berhasil diaktifkan!"
 		+ "[/color]"
@@ -436,6 +657,9 @@ func show_success():
 	answer_input.hide()
 	true_false_container.hide()
 
+	# BARU: pastikan tombol Tutup tampil dengan gaya emas
+	reset_button_styles()
+
 	# TOMBOL TUTUP
 	next_button.show()
 	next_button.text = "Tutup"
@@ -449,6 +673,8 @@ func _on_next_button_pressed():
 
 	# JIKA TOMBOL TUTUP
 	if awaiting_close:
+
+		popup_session += 1
 
 		hide()
 
@@ -474,7 +700,9 @@ func _on_next_button_pressed():
 # =================================
 
 func _on_close_button_pressed() -> void:
-	
+
+	popup_session += 1
+
 	hide()
 
 	awaiting_close = false
@@ -483,4 +711,3 @@ func _on_close_button_pressed() -> void:
 	current_machine = null
 
 	feedback_label.hide()
-	pass # Replace with function body.
