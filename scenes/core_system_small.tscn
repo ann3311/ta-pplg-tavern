@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d4c1j6nd055g0"]
 
 [ext_resource type="Texture2D" uid="uid://delgtspxmyieu" path="res://assets/Neon Terminal Activation Sprite Sheet.png" id="1_afewf"]
+[ext_resource type="Script" uid="uid://fdj14ybio0pp" path="res://scripts/mesil_lvl3.gd" id="2_naxv2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_afewf"]
 atlas = ExtResource("1_afewf")
@@ -66,7 +67,32 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y5o57"]
+size = Vector2(373.62164, 311.0082)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fcspb"]
+size = Vector2(248.66666, 241.19005)
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=874386001]
 position = Vector2(117.24999, 127.333336)
 scale = Vector2(0.14453124, 0.1575521)
 sprite_frames = SubResource("SpriteFrames_xrivr")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1100919651]
+script = ExtResource("2_naxv2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1773750220]
+position = Vector2(12.108093, -49.719055)
+shape = SubResource("RectangleShape2D_y5o57")
+
+[node name="InteractPrompt" type="Label" parent="Area2D" unique_id=173734444]
+offset_left = 106.0
+offset_top = 65.0
+offset_right = 496.43256
+offset_bottom = 213.68591
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1312924678]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=679818685]
+position = Vector2(6.666626, -52.89258)
+shape = SubResource("RectangleShape2D_fcspb")

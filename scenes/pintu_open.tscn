@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://blvil3lqygxf8"]
 
 [ext_resource type="Texture2D" uid="uid://bv0syyowa1uqf" path="res://assets/doors-d1-opening-h.png" id="1_2jliy"]
+[ext_resource type="Script" uid="uid://cl3dv0k4d0i1x" path="res://scripts/pintu_open.gd" id="1_35iv4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_di71n"]
 atlas = ExtResource("1_2jliy")
@@ -72,7 +73,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ibmoe")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"open",
 "speed": 5.0
 }, {
@@ -88,15 +89,24 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(29, 38)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
+size = Vector2(35, 35)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1925320751]
+script = ExtResource("1_35iv4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1762608610]
 position = Vector2(83, 120)
 scale = Vector2(0.55, 0.55)
 sprite_frames = SubResource("SpriteFrames_xrivr")
 animation = &"stay"
-frame_progress = 0.4739445
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2084677362]
 position = Vector2(82.5, 123)
 shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="AreaDeteksi" type="Area2D" parent="." unique_id=165658921]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteksi" unique_id=173369284]
+position = Vector2(82.5, 132)
+shape = SubResource("RectangleShape2D_ql73s")
