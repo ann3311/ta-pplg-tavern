@@ -1,15 +1,22 @@
+
 extends Control
 
 @onready var easy = $Easy
 @onready var medium = $Medium
 @onready var hard = $Hard
-@onready var popup = $"Pop Up"
-@onready var next_button = $"Pop Up/SynopsisPage/NextButton"
 
-# Satu tween per kartu, supaya hover antar kartu tidak saling mematikan
+@onready var popup = $"Pop Up"
+@onready var title_label: Label = $"Pop Up/TitleLabel"
+@onready var synopsis_label: RichTextLabel = $"Pop Up/SynopsisPage/RichTextLabel"
+
+# Menyimpan level yang dipilih
+var selected_level: int = 0
+
+# Satu tween per kartu
 var tweens: Dictionary = {}
 
-func _ready():
+
+func _ready() -> void:
 	for kartu in [easy, medium, hard]:
 		kartu.pivot_offset = kartu.size / 2
 
@@ -25,13 +32,24 @@ func _ready():
 	_atur_kartu(medium, 2)
 	_atur_kartu(hard, 3)
 
+	# Popup disembunyikan saat awal
+	popup.hide()
+
+
+# =========================================
+# LEVEL CARD
+# =========================================
 
 func _atur_kartu(kartu: TextureRect, nomor: int) -> void:
 	if Global.is_terbuka(nomor):
 		kartu.modulate = Color.WHITE
 	else:
-		kartu.modulate = Color(0.4, 0.4, 0.4, 1.0)  # abu-abu gelap
+		kartu.modulate = Color(0.4, 0.4, 0.4, 1.0)
 
+
+# =========================================
+# HOVER ANIMATION
+# =========================================
 
 func animate_card(kartu: Control, target_scale: Vector2, target_color: Color) -> void:
 	if tweens.has(kartu) and tweens[kartu].is_running():
@@ -41,43 +59,161 @@ func animate_card(kartu: Control, target_scale: Vector2, target_color: Color) ->
 	t.set_parallel(true)
 	t.set_trans(Tween.TRANS_SINE)
 	t.set_ease(Tween.EASE_OUT)
+
 	t.tween_property(kartu, "scale", target_scale, 0.2)
 	t.tween_property(kartu, "modulate", target_color, 0.2)
+
 	tweens[kartu] = t
 
 
 func _on_hover(kartu: Control, nomor: int) -> void:
 	if not Global.is_terbuka(nomor):
-		return  # kartu terkunci: tidak ada efek hover
-	animate_card(kartu, Vector2(1.06, 1.06), Color(1.0, 0.85, 0.65))
+		return
+
+	animate_card(
+		kartu,
+		Vector2(1.06, 1.06),
+		Color(1.0, 0.85, 0.65)
+	)
 
 
 func _on_exit(kartu: Control, nomor: int) -> void:
 	if not Global.is_terbuka(nomor):
 		return
-	animate_card(kartu, Vector2(1.0, 1.0), Color.WHITE)
+
+	animate_card(
+		kartu,
+		Vector2(1.0, 1.0),
+		Color.WHITE
+	)
 
 
-func _on_back_pressed():
-	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+# =========================================
+# SYNOPSIS POPUP
+# =========================================
 
-func _on_easy_pressed():
+
+func _tampilkan_synopsis(nomor: int) -> void:
+
+	selected_level = nomor
+
+	match nomor:
+
+		1:
+			title_label.text = "The Broken Potion Machine"
+
+			synopsis_label.text = (
+				"Welcome to the Potion Bar!\n\n"
+				+ "The potion machines have mysteriously "
+				+ "stopped working. Your mission is to repair "
+				+ "all four machines by solving basic arithmetic "
+				+ "challenges.\n\n"
+				+ "Complete each challenge to reactivate the "
+				+ "potion machines and restore the bar!\n\n"
+				+ "Difficulty: Easy\n"
+				+ "Challenges: 4 Checkpoints: 4"
+			)
+
+		2:
+			title_label.text = "The Merchant's Locked Vault"
+
+			synopsis_label.text = (
+				"Welcome to the Merchant Area!\n\n"
+				+ "The merchant's transaction system has been "
+				+ "corrupted, locking the vault and disrupting "
+				+ "the tavern's economy. Your mission is to "
+				+ "restore the system by solving challenges "
+				+ "using comparison operators and Boolean values.\n\n"
+				+ "Compare values, determine true or false "
+				+ "results, and repair the transaction system!\n\n"
+				+ "Difficulty: Medium\n"
+				+ "Challenges: 4 Checkpoints: 4"
+			)
+
+		3:
+			title_label.text = "The Core System Chamber"
+
+			synopsis_label.text = (
+				"Welcome to the Core Chamber!\n\n"
+				+ "The Core System is still corrupted, and its "
+				+ "main code must be repaired. Your mission is "
+				+ "to restore the tavern by solving challenges "
+				+ "that combine arithmetic, comparison, and "
+				+ "Boolean operators.\n\n"
+				+ "Analyze code expressions, determine their "
+				+ "results, and fix logical errors to reactivate "
+				+ "the Core System!\n\n"
+				+ "Difficulty: Hard\n"
+				+ "Challenges: 4 Checkpoints: 4"
+			)
+
+		_:
+			return
+
 	popup.show()
 
-func _on_next_button_pressed():
-	get_tree().change_scene_to_file("res://scenes/level_1.tscn")
 
-func _on_easy_gui_input(event: InputEvent):
+
+# =========================================
+# LEVEL SELECTION
+# =========================================
+
+func _on_easy_pressed() -> void:
+	_tampilkan_synopsis(1)
+
+
+func _on_easy_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			popup.show()
+			_tampilkan_synopsis(1)
+
 
 func _on_medium_gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
-		if Global.is_terbuka(2):
-			get_tree().change_scene_to_file("res://scenes/level_2.tscn")
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			if Global.is_terbuka(2):
+				_tampilkan_synopsis(2)
+
 
 func _on_hard_gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
-		if Global.is_terbuka(3):
-			get_tree().change_scene_to_file("res://scenes/level_3.tscn")
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			if Global.is_terbuka(3):
+				_tampilkan_synopsis(3)
+
+
+# =========================================
+# NEXT BUTTON
+# =========================================
+
+func _on_next_button_pressed() -> void:
+
+	var scene_path: String = ""
+
+	match selected_level:
+		1:
+			scene_path = "res://scenes/level_1.tscn"
+
+		2:
+			scene_path = "res://scenes/level_2.tscn"
+
+		3:
+			scene_path = "res://scenes/level_3.tscn"
+
+	if scene_path.is_empty():
+		return
+
+	get_tree().change_scene_to_file(scene_path)
+
+
+# =========================================
+# BACK BUTTON
+# =========================================
+
+func _on_back_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+
+
+func _on_close_button_pressed() -> void:
+	popup.hide()
+	pass # Replace with function body.
