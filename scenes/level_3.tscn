@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://b3lg4t3gu6o02" path="res://scenes/Player.tscn" id="5_p6vls"]
 [ext_resource type="PackedScene" uid="uid://blvil3lqygxf8" path="res://scenes/pintu_open.tscn" id="6_ha73p"]
 [ext_resource type="PackedScene" uid="uid://d4c1j6nd055g0" path="res://scenes/core_system_small.tscn" id="8_vcx5n"]
+[ext_resource type="FontFile" uid="uid://b0dtwqrvqfqom" path="res://assets/fonts/Poppins-Bold.ttf" id="9_wa6ex"]
 [ext_resource type="PackedScene" uid="uid://dy7hj3yqgtxeu" path="res://scenes/coin.tscn" id="10_vcx5n"]
 [ext_resource type="PackedScene" uid="uid://dsyjv3cgggns1" path="res://scenes/crystal.tscn" id="11_q2dsb"]
 [ext_resource type="PackedScene" uid="uid://dcrblhrwfc1uf" path="res://scenes/heartcrystal.tscn" id="12_p3r0x"]
@@ -64968,12 +64969,18 @@ scale = Vector2(1.3, 1.3)
 position = Vector2(223, 84)
 scale = Vector2(0.09830735, 0.107163884)
 
+[node name="InteractPrompt" parent="Core System Small/Area2D" parent_id_path=PackedInt32Array(874386001, 1100919651) index="1" unique_id=173734444]
+theme_override_fonts/font = ExtResource("9_wa6ex")
+
 [node name="Core System Small3" parent="." unique_id=1137789632 instance=ExtResource("8_vcx5n")]
 position = Vector2(88.00001, 259)
 scale = Vector2(0.098, 0.108)
 
 [node name="Area2D" parent="Core System Small3" index="0" unique_id=1100919651]
 nomor_soal = 9
+
+[node name="InteractPrompt" parent="Core System Small3/Area2D" index="1" unique_id=173734444]
+theme_override_fonts/font = ExtResource("9_wa6ex")
 
 [node name="Core System Small4" parent="." unique_id=1027406307 instance=ExtResource("8_vcx5n")]
 position = Vector2(590, 229)
@@ -64982,12 +64989,18 @@ scale = Vector2(0.08960407, 0.097245954)
 [node name="Area2D" parent="Core System Small4" index="0" unique_id=1100919651]
 nomor_soal = 10
 
+[node name="InteractPrompt" parent="Core System Small4/Area2D" index="1" unique_id=173734444]
+theme_override_fonts/font = ExtResource("9_wa6ex")
+
 [node name="Core System Small2" parent="." unique_id=1575888179 instance=ExtResource("8_vcx5n")]
 position = Vector2(426, 86.00001)
 scale = Vector2(0.098, 0.098)
 
 [node name="Area2D" parent="Core System Small2" index="0" unique_id=1100919651]
 nomor_soal = 11
+
+[node name="InteractPrompt" parent="Core System Small2/Area2D" index="1" unique_id=173734444]
+theme_override_fonts/font = ExtResource("9_wa6ex")
 
 [node name="Hiasan1" type="TileMapLayer" parent="." unique_id=555230917]
 tile_map_data = PackedByteArray("AAABAAcAAAANAAMAAAABAAgAAAANAAQAAAABAAkAAAANAAUAAAACAAcAAAAOAAMAAAACAAgAAAAOAAQAAAACAAkAAAAOAAUAAAADAAcAAAAPAAMAAAADAAgAAAAPAAQAAAADAAkAAAAPAAUAAAAEAAcAAAAQAAMAAAAEAAgAAAAQAAQAAAAEAAkAAAAQAAUAAAAdAAQAAAACADgAAAAdAAUAAAACADkAAAAeAAQAAAADADgAAAAeAAUAAAADADkAAAAiAAwAAAA6AEIAAAAiAA0AAAA6AEMAAAAiAA4AAAA6AEQAAAAiAA8AAAA6AEUAAAAjAAwAAAA7AEIAAAAjAA0AAAA7AEMAAAAjAA4AAAA7AEQAAAAjAA8AAAA7AEUAAAATABMAAAAGAAsAAAATABQAAAAGAAwAAAAUABIAAAAHAAoAAAAUABMAAAAHAAsAAAAUABQAAAAHAAwAAAAUABUAAAAHAA0AAAAVABIAAAAIAAoAAAAVABMAAAAIAAsAAAAVABQAAAAIAAwAAAAVABUAAAAIAA0AAAAWABMAAAAJAAsAAAAWABQAAAAJAAwAAAAXABMAAAAuABoAAAAXABQAAAAuABsAAAAYABIAAAAvABkAAAAYABMAAAAvABoAAAAYABQAAAAvABsAAAARABIAAAAyABkAAAARABMAAAAyABoAAAARABQAAAAyABsAAAASABMAAAAzABoAAAASABQAAAAzABsAAAAlAAQAAAAKABYAAAAlAAUAAAAKABcAAAAmAAQAAAALABYAAAAmAAUAAAALABcAAAAmABMAAgBwAEsAAAAhABMAAgBvAEsAAAAiABMAAgBwAEsAAAA=")
@@ -65249,6 +65262,7 @@ offset_left = 216.0
 offset_top = 30.0
 offset_right = 256.0
 offset_bottom = 53.0
+theme_override_fonts/font = ExtResource("18_wa6ex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor" unique_id=290590812]
 position = Vector2(293, -1)

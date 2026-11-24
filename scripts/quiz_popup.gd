@@ -26,6 +26,7 @@ extends Control
 @onready var close_button = $CloseButton
 
 
+
 # =================================
 # VARIABEL
 # =================================
@@ -46,8 +47,7 @@ var player: CharacterBody2D = null
 # BARU: untuk animasi feedback
 var feedback_origin: Vector2 = Vector2.ZERO
 var feedback_origin_set: bool = false
-var feedback_tween: Tween = null
-
+var feedback_tween: Tween
 
 # =================================
 # UKURAN FONT
@@ -709,5 +709,32 @@ func _on_close_button_pressed() -> void:
 	answer_processing = false
 
 	current_machine = null
+
+	feedback_label.hide()
+	
+	
+func tampilkan_feedback(pesan: String) -> void:
+
+	# Batalkan animasi sebelumnya jika masih berjalan
+	if feedback_tween and feedback_tween.is_running():
+		feedback_tween.kill()
+
+	feedback_label.text = pesan
+	feedback_label.show()
+	feedback_label.modulate.a = 1.0
+
+	# Tunggu 1,5 detik
+	await get_tree().create_timer(1.5).timeout
+
+	# Fade out selama 0,5 detik
+	feedback_tween = create_tween()
+	feedback_tween.tween_property(
+		feedback_label,
+		"modulate:a",
+		0.0,
+		0.5
+	)
+
+	await feedback_tween.finished
 
 	feedback_label.hide()
