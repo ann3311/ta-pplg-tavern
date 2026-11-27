@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d1qvh6ehgyqq3"
+path="res://.godot/imported/In game.ogg-72036ca4f6182585f3cdd274e697ff9b.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/In game.ogg"
+dest_files=["res://.godot/imported/In game.ogg-72036ca4f6182585f3cdd274e697ff9b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

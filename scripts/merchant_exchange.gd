@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+@onready var sfx_tukar: AudioStreamPlayer2D = $SfxTukar
+
 var tween: Tween
 
 func _ready() -> void:
@@ -77,12 +79,12 @@ func _set_btn(btn: BaseButton, enough: bool) -> void:
 	btn.disabled = not enough
 	btn.modulate = Color.WHITE if enough else Color(0.45, 0.45, 0.45, 1.0)
 
-
 func _tukar_gold() -> void:
 	if Coin.gold_coin < 5:
 		return
 	Coin.gold_coin -= 5
 	Coin.small_coin += 50
+	sfx_tukar.play()
 	print("TUKAR GOLD OK! small_coin sekarang: ", Coin.small_coin)
 	_refresh()
 
@@ -97,8 +99,8 @@ func _tukar_energy() -> void:
 		return
 	Crystal.total_crystal -= 3
 	p.tambah_energy(30)
+	sfx_tukar.play()
 	_refresh()
-
 
 func _tukar_heart() -> void:
 	if HeartCrystal.total_heart < 3:
@@ -111,8 +113,9 @@ func _tukar_heart() -> void:
 		return
 	HeartCrystal.total_heart -= 3
 	p.tambah_lives(1)
+	sfx_tukar.play()
 	_refresh()
-	
+
 func _beli_energy() -> void:
 	if Coin.small_coin < 50:
 		return
@@ -124,8 +127,8 @@ func _beli_energy() -> void:
 		return
 	Coin.small_coin -= 50
 	p.tambah_energy(30)
+	sfx_tukar.play()
 	_refresh()
-
 
 func _beli_nyawa() -> void:
 	if Coin.small_coin < 100:
@@ -138,5 +141,5 @@ func _beli_nyawa() -> void:
 		return
 	Coin.small_coin -= 100
 	p.tambah_lives(1)
+	sfx_tukar.play()
 	_refresh()
-	

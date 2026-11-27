@@ -8,6 +8,9 @@ extends Control
 @onready var popup = $"Pop Up"
 @onready var title_label: Label = $"Pop Up/TitleLabel"
 @onready var synopsis_label: RichTextLabel = $"Pop Up/SynopsisPage/RichTextLabel"
+@onready var sfx_back: AudioStreamPlayer2D = $SfxBack
+@onready var sfx_select: AudioStreamPlayer2D = $SfxSelect
+@onready var sfx_next: AudioStreamPlayer2D = $SfxNext
 
 # Menyimpan level yang dipilih
 var selected_level: int = 0
@@ -20,7 +23,9 @@ const MATERI_POPUP := preload("res://scenes/materi_popup.tscn")
 @onready var materi_button: TextureButton = $"Pop Up/MateriButton"
 var materi_popup: MateriPopup = null
 
+
 func _ready() -> void:
+	
 	for kartu in [easy, medium, hard]:
 		kartu.pivot_offset = kartu.size / 2
 
@@ -104,7 +109,8 @@ func _on_exit(kartu: Control, nomor: int) -> void:
 
 
 func _tampilkan_synopsis(nomor: int) -> void:
-
+	if sfx_select:
+			sfx_select.play()
 	selected_level = nomor
 
 	match nomor:
@@ -197,6 +203,7 @@ func _on_hard_gui_input(event: InputEvent) -> void:
 # =========================================
 
 func _on_next_button_pressed() -> void:
+	
 
 	var scene_path: String = ""
 
@@ -212,17 +219,26 @@ func _on_next_button_pressed() -> void:
 
 	if scene_path.is_empty():
 		return
-
+	
+	if sfx_next:
+		sfx_next.play()
+	await get_tree().create_timer(0.25).timeout
+	
 	get_tree().change_scene_to_file(scene_path)
-
 
 # =========================================
 # BACK BUTTON
 # =========================================
-
-func _on_back_pressed() -> void:
+func _play(nama_node: String) -> void:
+	var sfx = get_node_or_null(nama_node)
+	if sfx:
+		sfx.play()
+		
+func _on_back_pressed() -> void:	
+	if sfx_back:
+		sfx_back.play()
+	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
-
 
 func _on_close_button_pressed() -> void:
 	popup.hide()

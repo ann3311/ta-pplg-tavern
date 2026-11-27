@@ -7,6 +7,8 @@ var merchant_ui: Node = null
 @onready var exit_door = $ExitDoor
 @onready var door_sprite: AnimatedSprite2D = $ExitDoor/AnimatedSprite2D
 @onready var exit_prompt: Label = $ExitDoor/ExitPrompt
+@onready var sfx_back: AudioStreamPlayer2D = $SfxBack
+
 
 
 # =================================
@@ -201,8 +203,13 @@ func _on_merchant_closed() -> void:
 		get_tree().paused = false
 
 
-func _on_back_pressed() -> void:
-	get_tree().change_scene_to_file(
-		"res://scenes/select_level.tscn"
-	)
-	pass # Replace with function body.
+func _play(nama_node: String) -> void:
+	var sfx = get_node_or_null(nama_node)
+	if sfx:
+		sfx.play()
+		
+func _on_back_pressed() -> void:	
+	if sfx_back:
+		sfx_back.play()
+	await get_tree().create_timer(0.25).timeout
+	get_tree().change_scene_to_file("res://scenes/select_level.tscn")

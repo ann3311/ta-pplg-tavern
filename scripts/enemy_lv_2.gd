@@ -9,6 +9,7 @@ extends CharacterBody2D
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health_bar: ProgressBar = $HealthBar   # BARU
+@onready var sfx_attack: AudioStreamPlayer2D = $SfxAttack
 
 var current_health: int                     # BARU
 var player: Node2D = null
@@ -56,6 +57,8 @@ func serang_player() -> void:
 		return
 
 	bisa_menyerang = false
+	sfx_attack.pitch_scale = randf_range(0.9, 1.1)
+	sfx_attack.play()
 	player.kurangi_energy(damage_to_player)
 
 	await get_tree().create_timer(cooldown_serang).timeout
