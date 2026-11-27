@@ -16,8 +16,7 @@ extends CharacterBody2D
 @onready var next_button: Button = get_node("/root/Story/UI/DialoguePanel/NextButton")
 
 @onready var keeper_portrait: Sprite2D = get_node("/root/Story/UI/KeeperPotrait")
-
-
+@onready var next_sound: AudioStreamPlayer2D = get_node("/root/Story/UI/DialoguePanel/NextSound")
 # =====================================
 # VARIABLES
 # =====================================
@@ -251,6 +250,7 @@ func show_dialogue_page() -> void:
 # =====================================
 
 func _on_next_pressed() -> void:
+	next_sound.play()
 
 	if not dialogue_open:
 		return

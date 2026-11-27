@@ -12,6 +12,7 @@ signal stat_berubah
 @export var max_energy: int = 100
 @export var max_lives: int = 3
 @export var magic_cost: int = 10 # Biaya energy tiap nembak sihir
+@onready var sfx_damage: AudioStreamPlayer2D = $SfxDamage
 
 # ==========================================
 # REFERENSI NODE & SCENE
@@ -112,6 +113,9 @@ func kurangi_energy(jumlah: int) -> void:
 	sprite.modulate = Color(1, 0.3, 0.3, 1)
 	is_invincible = true
 	invincible_timer = INVINCIBLE_DURATION
+	
+	sfx_damage.pitch_scale = randf_range(0.9, 1.1)
+	sfx_damage.play()
 	
 	# (Opsional) Efek Mundur (Knockback)
 	velocity = -velocity.normalized() * 150 # Mundur sedikit

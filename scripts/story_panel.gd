@@ -4,6 +4,8 @@ extends Panel
 @onready var story_title: Label = $StoryTitle
 @onready var story_text: Label = $StoryText
 @onready var next_button: Button = $NextButton
+@onready var next_sound: AudioStreamPlayer2D = get_node("/root/Story/UI/DialoguePanel/NextSound")
+
 
 var current_page: int = 1
 
@@ -117,6 +119,7 @@ func _setup_button():
 # NEXT / START ADVENTURE
 # =========================
 func _on_next_button_pressed():
+	next_sound.play()
 
 	if current_page == 1:
 		current_page = 2
@@ -136,3 +139,4 @@ func _on_next_button_pressed():
 		# Aktifkan kembali Player
 		if player:
 			player.start_moving()
+			

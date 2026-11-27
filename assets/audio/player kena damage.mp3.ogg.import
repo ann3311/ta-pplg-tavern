@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dvp1wa02so01f"
+path="res://.godot/imported/player kena damage.mp3.ogg-01fd620074f944215a8bd26e1725a38e.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/player kena damage.mp3.ogg"
+dest_files=["res://.godot/imported/player kena damage.mp3.ogg-01fd620074f944215a8bd26e1725a38e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
