@@ -85,7 +85,7 @@ func _physics_process(delta):
 		sprite.stop()
 
 	# 5. Logika Menembak Sihir
-	if Input.is_action_just_pressed("ui_accept"):
+	if Input.is_action_just_pressed("attack"):
 		if current_energy >= magic_cost:
 			shoot_magic()
 			current_energy -= magic_cost

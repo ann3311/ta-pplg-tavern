@@ -46405,6 +46405,7 @@ script = ExtResource("14_guvtl")
 [node name="QuizLayer" type="CanvasLayer" parent="." unique_id=592862733]
 
 [node name="QuizPopup" type="Control" parent="QuizLayer" unique_id=2054502087]
+process_mode = 2
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -46476,14 +46477,23 @@ layout_mode = 2
 accessibility_region = true
 alignment = 1
 
-[node name="QuestionLabel" type="RichTextLabel" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer" unique_id=1173262985]
+[node name="ScrollContainer" type="ScrollContainer" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer" unique_id=810719882]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="ContentBox" type="VBoxContainer" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer/ScrollContainer" unique_id=433735650]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+
+[node name="QuestionLabel" type="RichTextLabel" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer/ScrollContainer/ContentBox" unique_id=807212029]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
 bbcode_enabled = true
 fit_content = true
 
-[node name="CodeLabel" type="RichTextLabel" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer" unique_id=386974892]
+[node name="CodeLabel" type="RichTextLabel" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer/ScrollContainer/ContentBox" unique_id=89806436]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
@@ -46531,9 +46541,6 @@ text = "False"
 [node name="NextButton" type="Button" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer" unique_id=1389136448]
 layout_mode = 2
 
-[node name="GameOver" parent="." unique_id=396487534 instance=ExtResource("18_bv48q")]
-visible = false
-
 [node name="ExitDoor" type="Area2D" parent="." unique_id=950014283]
 position = Vector2(250, 100)
 script = ExtResource("18_7qsfm")
@@ -46548,6 +46555,9 @@ theme_override_fonts/font = ExtResource("17_bv48q")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor" unique_id=1444390034]
 position = Vector2(-106, -45)
 shape = SubResource("RectangleShape2D_ql73s")
+
+[node name="GameOver" parent="." unique_id=396487534 instance=ExtResource("18_bv48q")]
+visible = false
 
 [connection signal="pressed" from="QuizLayer/QuizPopup/CloseButton" to="QuizLayer/QuizPopup" method="_on_close_button_pressed"]
 

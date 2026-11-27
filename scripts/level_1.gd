@@ -183,8 +183,8 @@ func buka_pintu() -> void:
 	door_opened = true
 	door_opening = false
 
-	print("PINTU BERHASIL DIBUKA!")
-
+	Global.selesaikan_level(1)
+	
 	# PINDAH KE MAIN MENU
 	get_tree().change_scene_to_file(
 		"res://scenes/select_level.tscn"

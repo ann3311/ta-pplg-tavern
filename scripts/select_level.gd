@@ -18,6 +18,10 @@ var selected_level: int = 0
 # Satu tween per kartu
 var tweens: Dictionary = {}
 
+const MATERI_POPUP := preload("res://scenes/materi_popup.tscn")
+
+@onready var materi_button: TextureButton = $"Pop Up/MateriButton"
+var materi_popup: MateriPopup = null
 
 
 func _ready() -> void:
@@ -36,6 +40,12 @@ func _ready() -> void:
 
 	_atur_kartu(medium, 2)
 	_atur_kartu(hard, 3)
+
+	materi_popup = MATERI_POPUP.instantiate()
+	materi_popup.pause_saat_buka = false   # di menu tidak perlu pause
+	add_child(materi_popup)
+
+	materi_button.pressed.connect(_on_materi_button_pressed)
 
 	# Popup disembunyikan saat awal
 	popup.hide()
@@ -233,3 +243,7 @@ func _on_back_pressed() -> void:
 func _on_close_button_pressed() -> void:
 	popup.hide()
 	pass # Replace with function body.
+
+func _on_materi_button_pressed() -> void:
+	if selected_level > 0:
+		materi_popup.tampilkan(selected_level)

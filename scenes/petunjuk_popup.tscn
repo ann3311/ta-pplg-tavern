@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://6f282jlcvkhe"]
+
+[ext_resource type="Script" uid="uid://j5ngimcnpkuy" path="res://scripts/petunjuk_popup.gd" id="1_jbwui"]
+
+[node name="PetunjukPopup" type="CanvasLayer" unique_id=773686250]
+script = ExtResource("1_jbwui")

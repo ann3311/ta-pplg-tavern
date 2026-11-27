@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bvlgsv2663rhm"]
+
+[ext_resource type="Script" uid="uid://cj1r2stxpp58f" path="res://scripts/materi_popup.gd" id="1_dj7p7"]
+
+[node name="MateriPopup" type="CanvasLayer" unique_id=630602506]
+script = ExtResource("1_dj7p7")
