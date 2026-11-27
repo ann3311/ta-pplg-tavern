@@ -9,6 +9,7 @@ var merchant_ui: Node = null
 @export var total_machines: int = 4
 @export var nama_node_core: String = "CoreSystemCenter"   # nama node core di scene Level 3
 @export_file("*.tscn") var scene_berikutnya: String = "res://scenes/main_menu.tscn"
+@export var nomor_soal_pertama: int = 8   # nomor soal Mesin 1
 
 # =================================
 # REFERENSI NODE
@@ -82,6 +83,13 @@ func register_machine_activated() -> void:
 		nyalakan_core()
 		print("EXIT DOOR SEKARANG DAPAT DIGUNAKAN!")
 
+# Mesin hanya boleh dibuka sesuai urutan (nomor soal 8, 9, 10, 11)
+func boleh_buka_mesin(nomor_soal: int) -> bool:
+	return nomor_soal == nomor_soal_pertama + activated_machines
+
+
+func nomor_mesin_berikutnya() -> int:
+	return activated_machines + 1
 
 # =================================
 # MENYALAKAN CORE SYSTEM
@@ -160,8 +168,10 @@ func buka_pintu() -> void:
 	print("PINTU TERBUKA! LANJUT...")
 	door_opened = true
 	door_opening = false
+	
+	Global.selesaikan_level(3)
 
-	get_tree().change_scene_to_file(scene_berikutnya)
+	get_tree().change_scene_to_file("res://scenes/select_level.tscn")
 
 
 # =================================

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d4c1j6nd055g0"]
 
 [ext_resource type="Texture2D" uid="uid://delgtspxmyieu" path="res://assets/Neon Terminal Activation Sprite Sheet.png" id="1_afewf"]
-[ext_resource type="Script" uid="uid://fdj14ybio0pp" path="res://scripts/mesil_lvl3.gd" id="2_naxv2"]
+[ext_resource type="Script" uid="uid://fdj14ybio0pp" path="res://scripts/mesin_lvl3.gd" id="2_naxv2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_afewf"]
 atlas = ExtResource("1_afewf")

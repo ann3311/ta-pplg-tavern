@@ -132,6 +132,9 @@ func buka_pintu() -> void:
 	door_opened = true
 	door_opening = false
 	
+	# Tandai Level 2 selesai agar Level 3 terbuka di select_level
+	Global.selesaikan_level(2)
+	
 	# Pindah ke Level 3 (atau main menu kalau level 3 belum ada)
 	get_tree().change_scene_to_file("res://scenes/level_3.tscn") 
 

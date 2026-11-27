@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://cvs3unkdhepwl" path="res://assets/background kuis lv 3.png" id="17_q7pjq"]
 [ext_resource type="FontFile" uid="uid://bdkggp3nixh05" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="18_wa6ex"]
 [ext_resource type="Script" uid="uid://c5jdqo8g4jvcw" path="res://scripts/exit_lvl3.gd" id="19_q7pjq"]
+[ext_resource type="PackedScene" uid="uid://du2bcn71h7e17" path="res://scenes/GameOver.tscn" id="21_sx8yt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p6vls"]
 texture = ExtResource("1_uwxec")
@@ -64956,6 +64957,10 @@ tile_set = SubResource("TileSet_wi6ju")
 tile_map_data = PackedByteArray("AAAUAAEAAAAJAA4AAAAUAAIAAAAJAA8AAAAUAAMAAAAJABAAAAAVAAEAAAAKAA4AAAAVAAIAAAAKAA8AAAAVAAMAAAAKABAAAAASAAIAAQAEADgAAAASAAMAAQAEADkAAAATAAIAAQAFADgAAAATAAMAAQAFADkAAAAQAAIAAQAKABUAAAARAAIAAQALABUAAAAXAAIAAQAKABUAAAAYAAIAAQALABUAAAAQAAQAAQAEABoAAAAQAAUAAQAEABsAAAAQAAYAAQAEABwAAAARAAQAAQAFABoAAAARAAUAAQAFABsAAAARAAYAAQAFABwAAAAXAAQAAQAEABoAAAAXAAUAAQAEABsAAAAXAAYAAQAEABwAAAAYAAQAAQAFABoAAAAYAAUAAQAFABsAAAAYAAYAAQAFABwAAAAFAAMAAQAMADoAAAAFAAQAAQAMADsAAAAFAAUAAQAMADwAAAAFAAYAAQAMAD0AAAAFAAcAAQAMAD4AAAAGAAMAAQANADoAAAAGAAQAAQANADsAAAAGAAUAAQANADwAAAAGAAYAAQANAD0AAAAGAAcAAQANAD4AAAAHAAMAAQAOADoAAAAHAAQAAQAOADsAAAAHAAUAAQAOADwAAAAHAAYAAQAOAD0AAAAHAAcAAQAOAD4AAAAIAAMAAQAPADoAAAAIAAQAAQAPADsAAAAIAAUAAQAPADwAAAAIAAYAAQAPAD0AAAAIAAcAAQAPAD4AAAAJAAMAAQAQADoAAAAJAAQAAQAQADsAAAAJAAUAAQAQADwAAAAJAAYAAQAQAD0AAAAJAAcAAQAQAD4AAAAKAAMAAQARADoAAAAKAAQAAQARADsAAAAKAAUAAQARADwAAAAKAAYAAQARAD0AAAAKAAcAAQARAD4AAAACAAQAAQAGADsAAAACAAUAAQAGADwAAAACAAYAAQAGAD0AAAADAAQAAQAHADsAAAADAAUAAQAHADwAAAADAAYAAQAHAD0AAAAIAAgAAQAYAA4AAAAIAAkAAQAYAA8AAAAJAAgAAQAZAA4AAAAJAAkAAQAZAA8AAAAJABEAAQA0AEYAAAAJABIAAQA0AEcAAAAJABMAAQA0AEgAAAAJABQAAQA0AEkAAAAKABEAAQA1AEYAAAAKABIAAQA1AEcAAAAKABMAAQA1AEgAAAAKABQAAQA1AEkAAAAfAAQAAAAZADYAAAAfAAUAAAAZADcAAAAfAAYAAAAZADgAAAAfAAcAAAAZADkAAAAgAAMAAAAaADUAAAAgAAQAAAAaADYAAAAgAAUAAAAaADcAAAAgAAYAAAAaADgAAAAgAAcAAAAaADkAAAAhAAMAAAAbADUAAAAhAAQAAAAbADYAAAAhAAUAAAAbADcAAAAhAAYAAAAbADgAAAAhAAcAAAAbADkAAAAiAAMAAAAcADUAAAAiAAQAAAAcADYAAAAiAAUAAAAcADcAAAAiAAYAAAAcADgAAAAiAAcAAAAcADkAAAAjAAMAAAAdADUAAAAjAAQAAAAdADYAAAAjAAUAAAAdADcAAAAjAAYAAAAdADgAAAAjAAcAAAAdADkAAAAkAAQAAAAeADYAAAAkAAUAAAAeADcAAAAkAAYAAAAeADgAAAAkAAcAAAAeADkAAAASABIAAgA/AE8AAAASABMAAgA/AFAAAAASABQAAgA/AFEAAAASABUAAgA/AFIAAAATABIAAgBAAE8AAAATABMAAgBAAFAAAAATABQAAgBAAFEAAAATABUAAgBAAFIAAAAUABIAAgBBAE8AAAAUABMAAgBBAFAAAAAUABQAAgBBAFEAAAAUABUAAgBBAFIAAAAVABIAAgBCAE8AAAAVABMAAgBCAFAAAAAVABQAAgBCAFEAAAAVABUAAgBCAFIAAAAWABIAAgBDAE8AAAAWABMAAgBDAFAAAAAWABQAAgBDAFEAAAAWABUAAgBDAFIAAAAXABIAAgBEAE8AAAAXABMAAgBEAFAAAAAXABQAAgBEAFEAAAAXABUAAgBEAFIAAAA=")
 tile_set = SubResource("TileSet_7f2x3")
 
+[node name="Hiasan1" type="TileMapLayer" parent="." unique_id=555230917]
+tile_map_data = PackedByteArray("AAABAAcAAAANAAMAAAABAAgAAAANAAQAAAABAAkAAAANAAUAAAACAAcAAAAOAAMAAAACAAgAAAAOAAQAAAACAAkAAAAOAAUAAAADAAcAAAAPAAMAAAADAAgAAAAPAAQAAAADAAkAAAAPAAUAAAAEAAcAAAAQAAMAAAAEAAgAAAAQAAQAAAAEAAkAAAAQAAUAAAAdAAQAAAACADgAAAAdAAUAAAACADkAAAAeAAQAAAADADgAAAAeAAUAAAADADkAAAAiAAwAAAA6AEIAAAAiAA0AAAA6AEMAAAAiAA4AAAA6AEQAAAAiAA8AAAA6AEUAAAAjAAwAAAA7AEIAAAAjAA0AAAA7AEMAAAAjAA4AAAA7AEQAAAAjAA8AAAA7AEUAAAATABMAAAAGAAsAAAATABQAAAAGAAwAAAAUABIAAAAHAAoAAAAUABMAAAAHAAsAAAAUABQAAAAHAAwAAAAUABUAAAAHAA0AAAAVABIAAAAIAAoAAAAVABMAAAAIAAsAAAAVABQAAAAIAAwAAAAVABUAAAAIAA0AAAAWABMAAAAJAAsAAAAWABQAAAAJAAwAAAAXABMAAAAuABoAAAAXABQAAAAuABsAAAAYABIAAAAvABkAAAAYABMAAAAvABoAAAAYABQAAAAvABsAAAARABIAAAAyABkAAAARABMAAAAyABoAAAARABQAAAAyABsAAAASABMAAAAzABoAAAASABQAAAAzABsAAAAlAAQAAAAKABYAAAAlAAUAAAAKABcAAAAmAAQAAAALABYAAAAmAAUAAAALABcAAAAmABMAAgBwAEsAAAAhABMAAgBvAEsAAAAiABMAAgBwAEsAAAA=")
+tile_set = SubResource("TileSet_25bs2")
+
 [node name="CoreSystemCenter" parent="." unique_id=2000329799 instance=ExtResource("4_ah8om")]
 position = Vector2(328, 91)
 scale = Vector2(0.22161454, 0.22161454)
@@ -64966,7 +64971,7 @@ position = Vector2(226, 55.000004)
 scale = Vector2(1.3, 1.3)
 
 [node name="Core System Small" parent="." unique_id=874386001 instance=ExtResource("8_vcx5n")]
-position = Vector2(223, 84)
+position = Vector2(592, 230)
 scale = Vector2(0.09830735, 0.107163884)
 
 [node name="InteractPrompt" parent="Core System Small/Area2D" parent_id_path=PackedInt32Array(874386001, 1100919651) index="1" unique_id=173734444]
@@ -64983,7 +64988,7 @@ nomor_soal = 9
 theme_override_fonts/font = ExtResource("9_wa6ex")
 
 [node name="Core System Small4" parent="." unique_id=1027406307 instance=ExtResource("8_vcx5n")]
-position = Vector2(590, 229)
+position = Vector2(221, 89)
 scale = Vector2(0.08960407, 0.097245954)
 
 [node name="Area2D" parent="Core System Small4" index="0" unique_id=1100919651]
@@ -65001,10 +65006,6 @@ nomor_soal = 11
 
 [node name="InteractPrompt" parent="Core System Small2/Area2D" index="1" unique_id=173734444]
 theme_override_fonts/font = ExtResource("9_wa6ex")
-
-[node name="Hiasan1" type="TileMapLayer" parent="." unique_id=555230917]
-tile_map_data = PackedByteArray("AAABAAcAAAANAAMAAAABAAgAAAANAAQAAAABAAkAAAANAAUAAAACAAcAAAAOAAMAAAACAAgAAAAOAAQAAAACAAkAAAAOAAUAAAADAAcAAAAPAAMAAAADAAgAAAAPAAQAAAADAAkAAAAPAAUAAAAEAAcAAAAQAAMAAAAEAAgAAAAQAAQAAAAEAAkAAAAQAAUAAAAdAAQAAAACADgAAAAdAAUAAAACADkAAAAeAAQAAAADADgAAAAeAAUAAAADADkAAAAiAAwAAAA6AEIAAAAiAA0AAAA6AEMAAAAiAA4AAAA6AEQAAAAiAA8AAAA6AEUAAAAjAAwAAAA7AEIAAAAjAA0AAAA7AEMAAAAjAA4AAAA7AEQAAAAjAA8AAAA7AEUAAAATABMAAAAGAAsAAAATABQAAAAGAAwAAAAUABIAAAAHAAoAAAAUABMAAAAHAAsAAAAUABQAAAAHAAwAAAAUABUAAAAHAA0AAAAVABIAAAAIAAoAAAAVABMAAAAIAAsAAAAVABQAAAAIAAwAAAAVABUAAAAIAA0AAAAWABMAAAAJAAsAAAAWABQAAAAJAAwAAAAXABMAAAAuABoAAAAXABQAAAAuABsAAAAYABIAAAAvABkAAAAYABMAAAAvABoAAAAYABQAAAAvABsAAAARABIAAAAyABkAAAARABMAAAAyABoAAAARABQAAAAyABsAAAASABMAAAAzABoAAAASABQAAAAzABsAAAAlAAQAAAAKABYAAAAlAAUAAAAKABcAAAAmAAQAAAALABYAAAAmAAUAAAALABcAAAAmABMAAgBwAEsAAAAhABMAAgBvAEsAAAAiABMAAgBwAEsAAAA=")
-tile_set = SubResource("TileSet_25bs2")
 
 [node name="Player" parent="." unique_id=1716430634 instance=ExtResource("5_p6vls")]
 position = Vector2(340, 287)
@@ -65109,10 +65110,14 @@ script = ExtResource("13_5xqnf")
 [node name="Enemy" parent="." unique_id=2077378094 instance=ExtResource("15_5xqnf")]
 position = Vector2(210.00002, 20)
 scale = Vector2(0.65, 0.65)
+collision_layer = 5
+collision_mask = 3
 
 [node name="SmallEnemy" parent="." unique_id=1835210475 instance=ExtResource("15_5xqnf")]
 position = Vector2(33, 276)
 scale = Vector2(0.3, 0.3)
+collision_layer = 5
+collision_mask = 3
 patrol_distance = 50.0
 max_health = 30
 damage_to_player = 10
@@ -65120,6 +65125,8 @@ damage_to_player = 10
 [node name="SmallEnemy2" parent="." unique_id=1042976433 instance=ExtResource("15_5xqnf")]
 position = Vector2(484.00003, 286)
 scale = Vector2(0.3, 0.3)
+collision_layer = 5
+collision_mask = 3
 patrol_distance = 50.0
 max_health = 30
 damage_to_player = 10
@@ -65127,6 +65134,7 @@ damage_to_player = 10
 [node name="QuizLayer" type="CanvasLayer" parent="." unique_id=1780672178]
 
 [node name="QuizPopup" type="Control" parent="QuizLayer" unique_id=1758275545]
+process_mode = 2
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -65198,14 +65206,23 @@ layout_mode = 2
 accessibility_region = true
 alignment = 1
 
-[node name="QuestionLabel" type="RichTextLabel" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer" unique_id=489185325]
+[node name="ScrollContainer" type="ScrollContainer" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer" unique_id=1463126561]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="ContentBox" type="VBoxContainer" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1829343787]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+
+[node name="QuestionLabel" type="RichTextLabel" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer/ScrollContainer/ContentBox" unique_id=1317527302]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
 bbcode_enabled = true
 fit_content = true
 
-[node name="CodeLabel" type="RichTextLabel" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer" unique_id=194257295]
+[node name="CodeLabel" type="RichTextLabel" parent="QuizLayer/QuizPopup/MarginContainer/VBoxContainer/ScrollContainer/ContentBox" unique_id=1939286510]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
@@ -65267,6 +65284,9 @@ theme_override_fonts/font = ExtResource("18_wa6ex")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor" unique_id=290590812]
 position = Vector2(293, -1)
 shape = SubResource("RectangleShape2D_wa6ex")
+
+[node name="GameOver" parent="." unique_id=396487534 instance=ExtResource("21_sx8yt")]
+visible = false
 
 [connection signal="pressed" from="QuizLayer/QuizPopup/CloseButton" to="QuizLayer/QuizPopup" method="_on_close_button_pressed"]
 

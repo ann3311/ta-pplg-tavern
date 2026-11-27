@@ -108,5 +108,5 @@ shape = SubResource("RectangleShape2D_xrivr")
 [node name="AreaDeteksi" type="Area2D" parent="." unique_id=165658921]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteksi" unique_id=173369284]
-position = Vector2(82.5, 132)
+position = Vector2(82.5, 126)
 shape = SubResource("RectangleShape2D_ql73s")

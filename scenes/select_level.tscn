@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://d1xcxbimaatf7" path="res://assets/next button.png" id="9_afw84"]
 [ext_resource type="FontFile" uid="uid://cnki1wj6ybm3w" path="res://assets/fonts/Poppins-Light.ttf" id="10_uf8k0"]
 [ext_resource type="FontFile" uid="uid://b0dtwqrvqfqom" path="res://assets/fonts/Poppins-Bold.ttf" id="11_n7idy"]
+[ext_resource type="Texture2D" uid="uid://drr1x4syxiq0c" path="res://assets/button materi.png" id="12_yoq53"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_afw84"]
 bg_color = Color(0.86089396, 0, 0.11647669, 1)
@@ -179,6 +180,16 @@ theme_override_fonts/font = ExtResource("11_n7idy")
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="MateriButton" type="TextureButton" parent="Pop Up" unique_id=604265498]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 295.0
+offset_right = 272.0
+offset_bottom = 330.0
+texture_normal = ExtResource("12_yoq53")
+ignore_texture_size = true
+stretch_mode = 6
 
 [connection signal="gui_input" from="Easy" to="." method="_on_easy_gui_input"]
 [connection signal="gui_input" from="Medium" to="." method="_on_medium_gui_input"]

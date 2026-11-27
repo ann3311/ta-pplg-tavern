@@ -4,8 +4,9 @@ extends Control
 # NODE
 # =================================
 
-@onready var question_label: RichTextLabel = $MarginContainer/VBoxContainer/QuestionLabel
-@onready var code_label: RichTextLabel = $MarginContainer/VBoxContainer/CodeLabel
+@onready var scroll_container: ScrollContainer = $MarginContainer/VBoxContainer/ScrollContainer
+@onready var question_label: RichTextLabel = $MarginContainer/VBoxContainer/ScrollContainer/ContentBox/QuestionLabel
+@onready var code_label: RichTextLabel = $MarginContainer/VBoxContainer/ScrollContainer/ContentBox/CodeLabel
 
 @onready var answer_container = $MarginContainer/VBoxContainer/AnswerContainer
 @onready var answer_a = $MarginContainer/VBoxContainer/AnswerContainer/AnswerA
@@ -22,9 +23,9 @@ extends Control
 @onready var next_button = $MarginContainer/VBoxContainer/NextButton
 
 @onready var feedback_label: Label = $Control/FeedbackLabel
+@onready var content_box: VBoxContainer = $MarginContainer/VBoxContainer/ScrollContainer/ContentBox
 
 @onready var close_button = $CloseButton
-
 
 
 # =================================
@@ -44,25 +45,25 @@ var popup_session = 0   # penanda sesi popup, mencegah timer nyasar
 
 var player: CharacterBody2D = null
 
-# BARU: untuk animasi feedback
-var feedback_origin: Vector2 = Vector2.ZERO
-var feedback_origin_set: bool = false
-var feedback_tween: Tween
+var feedback_tween: Tween = null
+
+var paused_by_quiz: bool = false
 
 # =================================
 # UKURAN FONT
 # =================================
 
-const TITLE_FONT_SIZE = 20
 const QUESTION_FONT_SIZE = 19
 const CODE_FONT_SIZE = 17
 
 const SUCCESS_TITLE_FONT_SIZE = 22
 const SUCCESS_CODE_FONT_SIZE = 19
 
+const POPPINS_BOLD = preload("res://assets/fonts/Poppins-Bold.ttf")
+const POPPINS_LIGHT = preload("res://assets/fonts/Poppins-Light.ttf")
 
 # =================================
-# BARU: PALET WARNA (ubah di sini kalau mau ganti tema)
+# PALET WARNA (ubah di sini kalau mau ganti tema)
 # =================================
 
 const COL_BTN_BASE   := Color("#5D4037")   # coklat tua
@@ -82,6 +83,17 @@ const COL_BAD_BORDER := Color("#FF8A80")
 
 const BUTTON_FONT_SIZE = 18
 const FEEDBACK_FONT_SIZE = 18
+const CONTROL_HEIGHT = 40
+
+
+# =================================
+# PENGATURAN FEEDBACK
+# =================================
+
+const FEEDBACK_SIZE := Vector2(340, 46)   # ukuran panel feedback
+const FEEDBACK_OFFSET_Y := 6.0            # jarak dari atas area soal (makin besar = makin naik)
+const FEEDBACK_HOLD_OK := 0.8             # lama tampil saat benar (detik)
+const FEEDBACK_HOLD_BAD := 1.2            # lama tampil saat salah (detik)
 
 
 # =================================
@@ -93,7 +105,6 @@ var questions = [
 	# ===== LEVEL 1: THE BROKEN POTION MACHINE =====
 
 	{
-		"title": "Hitung Output",
 		"code": "int a = 10;\nint b = 3;\ncout << a % b + 5;",
 		"question": "Berapakah output program tersebut?",
 		"type": "multiple",
@@ -102,7 +113,6 @@ var questions = [
 	},
 
 	{
-		"title": "Lengkapi Operator",
 		"code": "int a = 15;\nint b = 5;\ncout << a ___ b;",
 		"question": "Output yang diinginkan adalah 3.\nTuliskan operator yang tepat untuk mengisi bagian kosong!",
 		"type": "input",
@@ -110,7 +120,6 @@ var questions = [
 	},
 
 	{
-		"title": "Isi Output",
 		"code": "int x = 6;\nint y = 4;\nint z = 2;\ncout << x * y - z;",
 		"question": "Tuliskan hasil output program tersebut!",
 		"type": "input",
@@ -118,7 +127,6 @@ var questions = [
 	},
 
 	{
-		"title": "Benar atau Salah?",
 		"code": "int a = 8;\nint b = 2;\ncout << a / b + 3;",
 		"question": "\"Output dari program tersebut adalah 7.\"\nApakah pernyataan tersebut benar atau salah?",
 		"type": "true_false",
@@ -129,7 +137,6 @@ var questions = [
 	# ===== LEVEL 2: THE MERCHANT'S LOCKED VAULT =====
 
 	{
-		"title": "Perbandingan Dasar",
 		"code": "int a = 10;\nint b = 7;\ncout << (a > b);",
 		"question": "Berapakah output program tersebut?",
 		"type": "multiple",
@@ -138,7 +145,6 @@ var questions = [
 	},
 
 	{
-		"title": "Lengkapi Operator",
 		"code": "int x = 15;\nint y = 15;\ncout << (x _ y);",
 		"question": "Output yang diinginkan adalah 1. Tuliskan operator yang tepat untuk mengisi bagian kosong!",
 		"type": "input",
@@ -146,7 +152,6 @@ var questions = [
 	},
 
 	{
-		"title": "Isi Output",
 		"code": "int a = 8;\nint b = 12;\ncout << (a != b);",
 		"question": "Tuliskan hasil output program tersebut!",
 		"type": "input",
@@ -154,7 +159,6 @@ var questions = [
 	},
 
 	{
-		"title": "Benar atau Salah?",
 		"code": "int x = 20;\nint y = 15;\ncout << (x < y);",
 		"question": "\"Output dari program tersebut adalah 1.\"\nApakah pernyataan tersebut benar atau salah?",
 		"type": "true_false",
@@ -162,39 +166,55 @@ var questions = [
 	},
 
 
-	# ===== LEVEL 3: LOGIC & OPERATOR MASTER =====
+	# ===== LEVEL 3: THE CORE SYSTEM CHAMBER (HARD - CERITA BERSAMBUNG) =====
+	# Data cerita: 8 kristal, 12 energi per kristal, 15 energi hilang, minimum 80
 
+	# CHECKPOINT 1 (nomor soal 8): Data Recovery Terminal - pilihan ganda
 	{
-		"title": "Operator Logika",
-		"code": "int a = 10;\nint b = 5;\nint c = 2;\ncout << (a > b && b > c);",
-		"question": "Berapakah output program tersebut?",
+		"question": "[b]TERMINAL 1/4 — Data Recovery[/b]\nSistem kehilangan data jumlah kristal. Berdasarkan catatan, terdapat 8 kristal.\nVariabel C++ manakah yang tepat untuk menyimpan jumlah kristal?",
+		"code": "// Catatan: jumlah kristal = 8 (bilangan bulat)\n// Nama variabel: crystalCount",
 		"type": "multiple",
-		"answers": ["A. 0", "B. 1", "C. 10", "D. 5"],
-		"correct": "B. 1"
+		"answers": [
+			"A. string",
+			"B. int",
+			"C. bool",
+			"D. char"
+		],
+		"correct": "B. int"
 	},
 
+	# CHECKPOINT 2 (nomor soal 9): Energy Calculation Terminal - menghitung
 	{
-		"title": "Lengkapi Operator",
-		"code": "int a = 8;\nint b = 10;\ncout << (a < 5 ___ b > 5);",
-		"question": "Output yang diinginkan adalah 1. Tuliskan operator yang tepat untuk mengisi bagian kosong!",
+		"question": "[b]TERMINAL 2/4 — Energy Calculation[/b]\nTerdapat 8 kristal dengan energi masing-masing 12. Namun, 15 energi hilang akibat kerusakan.\nBerapa total energi yang tersisa? Tulis angkanya saja!",
+		"code": "int crystalCount = 8;\nint crystalEnergy = 12;\nint lostEnergy = 15;\n\n// totalEnergy = (crystalCount * crystalEnergy) - lostEnergy",
+		"hint": "Kerjakan perkalian dulu, baru dikurangi.",
 		"type": "input",
-		"correct": "||"
+		"correct": "81"
 	},
 
+	# CHECKPOINT 3 (nomor soal 10): Energy Verification Terminal - melengkapi operator
 	{
-		"title": "Isi Output",
-		"code": "int x = 6;\nint y = 3;\ncout << (x * 2 >= y + 9);",
-		"question": "Tuliskan hasil output program tersebut!",
-		"type": "input",
-		"correct": "1"
+		"question": "[b]TERMINAL 3/4 — Energy Verification[/b]\nCore System membutuhkan minimal 80 energi, sedangkan total energi yang tersedia adalah 81.\nPilih operator perbandingan yang tepat untuk mengisi bagian kosong!",
+		"code": "int totalEnergy = 81;\nint minimumEnergy = 80;\n\nbool isEnergyEnough = totalEnergy ___ minimumEnergy;",
+		"hint": "Energi harus lebih besar dari ATAU sama dengan minimum.",
+		"type": "multiple",
+		"answers": ["A. >", "B. <", "C. >=", "D. =="],
+		"correct": "C. >="
 	},
 
+	# CHECKPOINT 4 (nomor soal 11): Core Activation Terminal - menulis kode
 	{
-		"title": "Benar atau Salah?",
-		"code": "int a = 5;\nint b = 8;\ncout << !(a > b);",
-		"question": "\"Output dari program tersebut adalah 0.\"\nApakah pernyataan tersebut benar atau salah?",
-		"type": "true_false",
-		"correct": "Salah"
+		"question": "[b]TERMINAL 4/4 — Core Activation[/b]\nGabungkan hasil tiga terminal sebelumnya untuk mengaktifkan Core System. Core harus menyala jika energi mencukupi.\nTulis kondisi yang tepat untuk mengisi bagian kosong pada if!",
+		"code": "int totalEnergy = 81;\nint minimumEnergy = 80;\n\nbool isEnergyEnough = totalEnergy >= minimumEnergy;\n\nif (__________) {\n    cout << \"CORE SYSTEM ACTIVATED!\";\n}\nelse {\n    cout << \"INSUFFICIENT ENERGY!\";\n}",
+		"hint": "Gunakan variabel bool yang sudah dibuat.",
+		"type": "code",
+		"accepted": [
+			"isEnergyEnough",
+			"isEnergyEnough == true",
+			"totalEnergy >= minimumEnergy",
+			"(isEnergyEnough)",
+			"(totalEnergy >= minimumEnergy)"
+		]
 	}
 
 ]
@@ -209,13 +229,19 @@ func _ready():
 	hide()
 
 	feedback_label.hide()
+	feedback_label.add_theme_font_override("font", POPPINS_BOLD)
+	feedback_label.add_theme_font_size_override("font_size", 18)
 
 	# AKTIFKAN BBCode
 	question_label.bbcode_enabled = true
 	code_label.bbcode_enabled = true
 
+	# TERAPKAN FONT POPPINS PADA SOAL DAN KODE
+	apply_quiz_font(question_label)
+
 	# HUBUNGKAN TOMBOL JAWAB
 	next_button.pressed.connect(_on_next_button_pressed)
+	answer_input.text_submitted.connect(_on_input_submitted)
 
 	# HUBUNGKAN PILIHAN GANDA
 	answer_a.pressed.connect(func(): check_answer(answer_a.text))
@@ -231,7 +257,12 @@ func _ready():
 	if not close_button.pressed.is_connected(_on_close_button_pressed):
 		close_button.pressed.connect(_on_close_button_pressed)
 
-	# BARU: percantik tampilan
+	# Pengaturan scroll
+	scroll_container.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll_container.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	style_scrollbar()
+
+	# Percantik tampilan
 	reset_button_styles()
 	style_input(false)
 
@@ -242,9 +273,51 @@ func _ready():
 	if player == null:
 		print("ERROR: NODE PLAYER TIDAK DITEMUKAN!")
 
+# =================================
+# PENGECEKAN JAWABAN
+# =================================
+
+# Soal yang jawabannya diketik pemain
+func is_text_type(q: Dictionary) -> bool:
+	return q["type"] == "input" or q["type"] == "code"
+
+
+# Rapikan kode C++: buang spasi/tab/enter, dan ';' atau '{' di akhir
+func normalize_code(s: String) -> String:
+
+	var r = s.replace(" ", "").replace("\t", "").replace("\n", "").replace("\r", "")
+
+	while r.ends_with(";") or r.ends_with("{"):
+		r = r.substr(0, r.length() - 1)
+
+	return r
+
+
+func is_answer_correct(q: Dictionary, answer: String) -> bool:
+
+	if q["type"] == "code":
+
+		var user_code = normalize_code(answer)
+
+		if user_code.is_empty():
+			return false
+
+		for ok in q["accepted"]:
+			if user_code == normalize_code(str(ok)):
+				return true
+
+		return false
+
+	return answer.to_lower() == str(q["correct"]).to_lower()
+
+
+func _on_input_submitted(_text: String):
+
+	if answer_input.visible and not awaiting_close:
+		submit_answer()
 
 # =================================
-# BARU: FUNGSI STYLING
+# FUNGSI STYLING
 # =================================
 
 func make_box(bg: Color, border: Color, radius: int = 10, border_w: int = 3) -> StyleBoxFlat:
@@ -258,14 +331,33 @@ func make_box(bg: Color, border: Color, radius: int = 10, border_w: int = 3) -> 
 
 	s.content_margin_left = 14
 	s.content_margin_right = 14
-	s.content_margin_top = 8
-	s.content_margin_bottom = 8
+	s.content_margin_top = 6
+	s.content_margin_bottom = 6
 
 	s.shadow_color = Color(0, 0, 0, 0.35)
 	s.shadow_size = 4
 	s.shadow_offset = Vector2(0, 3)
 
 	return s
+
+
+# Scrollbar senada tema coklat-emas
+func style_scrollbar():
+
+	var vbar = scroll_container.get_v_scroll_bar()
+
+	var grabber = StyleBoxFlat.new()
+	grabber.bg_color = COL_BTN_BORDER
+	grabber.set_corner_radius_all(4)
+
+	var track = StyleBoxFlat.new()
+	track.bg_color = Color(0.36, 0.25, 0.22, 0.25)
+	track.set_corner_radius_all(4)
+
+	vbar.add_theme_stylebox_override("grabber", grabber)
+	vbar.add_theme_stylebox_override("grabber_highlight", grabber)
+	vbar.add_theme_stylebox_override("grabber_pressed", grabber)
+	vbar.add_theme_stylebox_override("scroll", track)
 
 
 func style_button(btn: Button, base: Color, border: Color, text_color: Color):
@@ -283,7 +375,7 @@ func style_button(btn: Button, base: Color, border: Color, text_color: Color):
 
 	btn.add_theme_font_size_override("font_size", BUTTON_FONT_SIZE)
 
-	btn.custom_minimum_size.y = 44
+	btn.custom_minimum_size.y = CONTROL_HEIGHT
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 
@@ -319,7 +411,7 @@ func style_input(is_error: bool):
 	answer_input.add_theme_font_size_override("font_size", BUTTON_FONT_SIZE)
 
 	answer_input.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	answer_input.custom_minimum_size.y = 44
+	answer_input.custom_minimum_size.y = CONTROL_HEIGHT
 
 
 # Cari tombol berdasarkan teks jawaban yang dipilih
@@ -350,41 +442,102 @@ func mark_button(btn: Button, is_correct: bool):
 		style_button(btn, COL_BAD_BASE, COL_BAD_BORDER, Color.WHITE)
 
 
-# Tampilkan feedback berupa panel berwarna
-func show_feedback(text: String, is_correct: bool):
+# =================================
+# FEEDBACK (MUNCUL DI ATAS AREA SOAL, HILANG OTOMATIS)
+# =================================
 
-	if not feedback_origin_set:
-		feedback_origin = feedback_label.position
-		feedback_origin_set = true
+func hide_feedback():
+
+	if feedback_tween:
+		feedback_tween.kill()
+
+	feedback_label.hide()
+
+
+func show_feedback(text: String, is_correct: bool):
 
 	if feedback_tween:
 		feedback_tween.kill()
 
 	var bg = COL_OK_BASE if is_correct else COL_BAD_BASE
 	var border = COL_OK_BORDER if is_correct else COL_BAD_BORDER
+	var hold = FEEDBACK_HOLD_OK if is_correct else FEEDBACK_HOLD_BAD
 
 	feedback_label.text = text
 	feedback_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	feedback_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	feedback_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 
 	feedback_label.add_theme_stylebox_override("normal", make_box(bg, border, 10, 3))
 	feedback_label.add_theme_color_override("font_color", Color.WHITE)
+	feedback_label.add_theme_color_override("font_color", Color.WHITE)
+
+	# Menggunakan font Poppins Bold
+	feedback_label.add_theme_font_override("font", POPPINS_BOLD)
+	feedback_label.add_theme_font_size_override("font_size", FEEDBACK_FONT_SIZE)
 	feedback_label.add_theme_font_size_override("font_size", FEEDBACK_FONT_SIZE)
 
-	feedback_label.position = feedback_origin
+	# Selalu tampil di depan elemen lain
+	feedback_label.z_index = 100
+
+	# Ukuran panel
+	feedback_label.custom_minimum_size = FEEDBACK_SIZE
+	feedback_label.size = FEEDBACK_SIZE
+
+	# POSISI: tepat di atas area soal, rata tengah
+	var center_x = scroll_container.global_position.x + scroll_container.size.x / 2.0
+	var top_y = scroll_container.global_position.y
+
+	feedback_label.global_position = Vector2(
+		center_x - FEEDBACK_SIZE.x / 2.0,
+		top_y - FEEDBACK_SIZE.y - FEEDBACK_OFFSET_Y
+	)
+
+	var base_x = feedback_label.position.x
+
 	feedback_label.modulate.a = 0.0
 	feedback_label.show()
 
 	feedback_tween = create_tween()
+	feedback_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+
+	# Fade in
 	feedback_tween.tween_property(feedback_label, "modulate:a", 1.0, 0.15)
 
 	# Getar kalau salah
 	if not is_correct:
-		var ox = feedback_origin.x
-		feedback_tween.tween_property(feedback_label, "position:x", ox + 8, 0.05)
-		feedback_tween.tween_property(feedback_label, "position:x", ox - 8, 0.05)
-		feedback_tween.tween_property(feedback_label, "position:x", ox + 5, 0.05)
-		feedback_tween.tween_property(feedback_label, "position:x", ox, 0.05)
+		feedback_tween.tween_property(feedback_label, "position:x", base_x + 8, 0.05)
+		feedback_tween.tween_property(feedback_label, "position:x", base_x - 8, 0.05)
+		feedback_tween.tween_property(feedback_label, "position:x", base_x + 5, 0.05)
+		feedback_tween.tween_property(feedback_label, "position:x", base_x, 0.05)
+
+	# Tahan sebentar, lalu fade out dan sembunyikan
+	feedback_tween.tween_interval(hold)
+	feedback_tween.tween_property(feedback_label, "modulate:a", 0.0, 0.3)
+	feedback_tween.tween_callback(feedback_label.hide)
+
+
+# =================================
+# PENGATURAN FONT SOAL KUIS
+# =================================
+
+func apply_quiz_font(label: RichTextLabel) -> void:
+
+	# Tulisan normal
+	label.add_theme_font_override("normal_font", POPPINS_BOLD)
+
+	# Tulisan tebal
+	label.add_theme_font_override("bold_font", POPPINS_BOLD)
+
+	# Tulisan miring
+	label.add_theme_font_override("italics_font", POPPINS_LIGHT)
+
+	# Tulisan tebal dan miring
+	label.add_theme_font_override("bold_italics_font", POPPINS_BOLD)
+
+	# Font kode
+	label.add_theme_font_override("mono_font", POPPINS_LIGHT)
+
 
 
 # =================================
@@ -413,9 +566,7 @@ func reset_font_size():
 func show_question(question_index: int, machine: Area2D):
 
 	if question_index < 0 or question_index >= questions.size():
-
 		print("ERROR: Nomor soal tidak tersedia: ", question_index)
-
 		return
 
 	popup_session += 1
@@ -428,9 +579,16 @@ func show_question(question_index: int, machine: Area2D):
 	awaiting_close = false
 	answer_processing = false
 
-	show_current_question()
-
 	show()
+	pause_game()
+
+	# Tunggu 1 frame supaya ukuran container sudah dihitung
+	await get_tree().process_frame
+
+	# Paksa lebar isi mengikuti lebar area scroll
+	content_box.custom_minimum_size.x = scroll_container.size.x - 12
+
+	show_current_question()
 
 
 # =================================
@@ -441,9 +599,9 @@ func show_current_question():
 
 	var q = questions[current_question]
 
-	feedback_label.hide()
+	hide_feedback()
 
-	# BARU: reset warna tombol & kolom isian tiap soal
+	# Reset warna tombol & kolom isian tiap soal
 	reset_button_styles()
 	style_input(false)
 
@@ -454,14 +612,10 @@ func show_current_question():
 	question_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	code_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 
-	# JUDUL DAN PERTANYAAN
+	# PERTANYAAN (tanpa judul)
 	question_label.text = (
 		"[center]"
 		+ "[color=#3E2723]"
-		+ "[font_size=" + str(TITLE_FONT_SIZE) + "]"
-		+ "[b]" + q["title"] + "[/b]"
-		+ "[/font_size]"
-		+ "\n"
 		+ "[font_size=" + str(QUESTION_FONT_SIZE) + "]"
 		+ q["question"]
 		+ "[/font_size]"
@@ -479,6 +633,9 @@ func show_current_question():
 	)
 
 	code_label.fit_content = true
+
+	# Kembalikan scroll ke atas setiap soal baru
+	scroll_container.scroll_vertical = 0
 
 	# SEMBUNYIKAN SEMUA JENIS JAWABAN
 	answer_container.hide()
@@ -504,6 +661,7 @@ func show_current_question():
 
 		"input":
 
+			answer_input.placeholder_text = ""
 			answer_input.show()
 
 			next_button.show()
@@ -512,6 +670,14 @@ func show_current_question():
 		"true_false":
 
 			true_false_container.show()
+		
+		"code":
+
+			answer_input.placeholder_text = "Ketik kode C++ di sini..."
+			answer_input.show()
+
+			next_button.show()
+			next_button.text = "Jalankan Kode"
 
 
 # =================================
@@ -539,24 +705,23 @@ func submit_answer():
 
 	var q = questions[current_question]
 
-	if q["type"] == "input":
-
+	if is_text_type(q): 
 		selected_answer = answer_input.text.strip_edges()
 
 	# CEK JAWABAN
-	if selected_answer.to_lower() == str(q["correct"]).to_lower():
+	if is_answer_correct(q, selected_answer):  
 
 		answer_processing = true
 
 		var session = popup_session
 
 		# JAWABAN BENAR
-		show_feedback("✔  JAWABAN BENAR!", true)   # DIUBAH
-		mark_button(get_answer_button(selected_answer), true)   # BARU
+		show_feedback("✔  JAWABAN BENAR!", true)
+		mark_button(get_answer_button(selected_answer), true)
 
 		print("JAWABAN BENAR!")
 
-		await get_tree().create_timer(1.0).timeout
+		await get_tree().create_timer(1.0, true).timeout
 
 		# PASTIKAN POPUP MASIH ADA
 		if not is_inside_tree():
@@ -571,42 +736,37 @@ func submit_answer():
 	else:
 
 		# JAWABAN SALAH
-		show_feedback("✘  JAWABAN SALAH!  -1 LIFE", false)   # DIUBAH
-		mark_button(get_answer_button(selected_answer), false)   # BARU
+		show_feedback("✘  JAWABAN SALAH!  -1 LIFE", false)
+		mark_button(get_answer_button(selected_answer), false)
 
-		if q["type"] == "input":
-			style_input(true)   # BARU
+		if is_text_type(q):         # sebelumnya: if q["type"] == "input":
+			style_input(true)
 
 		print("JAWABAN SALAH!")
 
-		# KURANGI 1 NYAWA PLAYER
+# KURANGI 1 NYAWA PLAYER
 		if is_instance_valid(player):
 			player.kurangi_lives(1)
 
-			# Jika nyawa habis, tutup popup (game over ditangani player.mati())
+			# Jika nyawa habis, tutup popup dan biarkan GameOver memegang status pause
 			if player.current_lives <= 0:
-
-				answer_processing = true  # cegah klik jawaban lagi
-
+				answer_processing = true
+				paused_by_quiz = false
 				hide()
-
-				feedback_label.hide()
-
+				hide_feedback()
 				current_machine = null
-
 				return
 		else:
 			print("ERROR: PLAYER TIDAK DITEMUKAN!")
 
-		# Jika tipe soal input, kosongkan jawaban
-		if q["type"] == "input":
-
+		# Jika soal diketik, kosongkan jawaban
+		if is_text_type(q):
 			answer_input.clear()
 			answer_input.grab_focus()
 
-		# BARU: kembalikan warna tombol setelah 0,8 detik supaya bisa mencoba lagi
+		# Kembalikan warna tombol setelah 0,8 detik supaya bisa mencoba lagi
 		var session_salah = popup_session
-		await get_tree().create_timer(0.8).timeout
+		await get_tree().create_timer(0.8, true).timeout
 
 		if not is_inside_tree() or session_salah != popup_session or awaiting_close:
 			return
@@ -623,7 +783,7 @@ func show_success():
 
 	awaiting_close = true
 
-	feedback_label.hide()
+	hide_feedback()
 
 	# ATUR UKURAN FONT SUKSES
 	apply_font_size(question_label, SUCCESS_TITLE_FONT_SIZE)
@@ -640,7 +800,7 @@ func show_success():
 
 	question_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
-	# PESAN SUCCESS
+	# PESAN SUKSES
 	code_label.text = (
 		"[center]"
 		+ "[font_size=" + str(SUCCESS_CODE_FONT_SIZE) + "]"
@@ -652,12 +812,14 @@ func show_success():
 
 	code_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
+	scroll_container.scroll_vertical = 0
+
 	# SEMBUNYIKAN JAWABAN
 	answer_container.hide()
 	answer_input.hide()
 	true_false_container.hide()
 
-	# BARU: pastikan tombol Tutup tampil dengan gaya emas
+	# Pastikan tombol Tutup tampil dengan gaya emas
 	reset_button_styles()
 
 	# TOMBOL TUTUP
@@ -677,6 +839,7 @@ func _on_next_button_pressed():
 		popup_session += 1
 
 		hide()
+		resume_game()
 
 		awaiting_close = false
 		answer_processing = false
@@ -689,11 +852,22 @@ func _on_next_button_pressed():
 
 		return
 
-	# JIKA SOAL INPUT
-	if questions[current_question]["type"] == "input":
-
+	# JIKA SOAL DIKETIK (input / code)
+	if is_text_type(questions[current_question]):   # sebelumnya: == "input"
 		submit_answer()
 
+func pause_game():
+
+	if not get_tree().paused:
+		get_tree().paused = true
+		paused_by_quiz = true
+
+
+func resume_game():
+
+	if paused_by_quiz:
+		get_tree().paused = false
+		paused_by_quiz = false
 
 # =================================
 # TOMBOL CLOSE
@@ -704,37 +878,11 @@ func _on_close_button_pressed() -> void:
 	popup_session += 1
 
 	hide()
+	resume_game()
 
 	awaiting_close = false
 	answer_processing = false
 
 	current_machine = null
 
-	feedback_label.hide()
-	
-	
-func tampilkan_feedback(pesan: String) -> void:
-
-	# Batalkan animasi sebelumnya jika masih berjalan
-	if feedback_tween and feedback_tween.is_running():
-		feedback_tween.kill()
-
-	feedback_label.text = pesan
-	feedback_label.show()
-	feedback_label.modulate.a = 1.0
-
-	# Tunggu 1,5 detik
-	await get_tree().create_timer(1.5).timeout
-
-	# Fade out selama 0,5 detik
-	feedback_tween = create_tween()
-	feedback_tween.tween_property(
-		feedback_label,
-		"modulate:a",
-		0.0,
-		0.5
-	)
-
-	await feedback_tween.finished
-
-	feedback_label.hide()
+	hide_feedback()
