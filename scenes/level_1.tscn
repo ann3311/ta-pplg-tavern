@@ -18,9 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dy7hj3yqgtxeu" path="res://scenes/coin.tscn" id="14_2aecg"]
 [ext_resource type="PackedScene" uid="uid://dsyjv3cgggns1" path="res://scenes/crystal.tscn" id="16_7nomh"]
 [ext_resource type="PackedScene" uid="uid://dcrblhrwfc1uf" path="res://scenes/heartcrystal.tscn" id="17_x2xxo"]
-[ext_resource type="Script" uid="uid://dy8aualphchf6" path="res://scripts/heartcrystal.gd" id="18_2cbcq"]
 [ext_resource type="PackedScene" uid="uid://c55o7ncyhmdfb" path="res://scenes/player_hud.tscn" id="19_2cbcq"]
-[ext_resource type="PackedScene" uid="uid://du2bcn71h7e17" path="res://scenes/GameOver.tscn" id="20_isj1j"]
 [ext_resource type="Texture2D" uid="uid://cyeqspamjvux5" path="res://assets/button_back.png" id="22_tr1x6"]
 [ext_resource type="PackedScene" uid="uid://6f282jlcvkhe" path="res://scenes/petunjuk_popup.tscn" id="23_d5akn"]
 [ext_resource type="AudioStream" uid="uid://c6ue3u1k2uufx" path="res://assets/audio/click button.mp3.ogg" id="24_audio"]
@@ -27177,17 +27175,14 @@ scale = Vector2(0.5, 0.5)
 [node name="heartcrystal" parent="." unique_id=1071972281 instance=ExtResource("17_x2xxo")]
 position = Vector2(486, 230)
 scale = Vector2(0.5, 0.5)
-script = ExtResource("18_2cbcq")
 
 [node name="heartcrystal2" parent="." unique_id=2141935188 instance=ExtResource("17_x2xxo")]
 position = Vector2(143, 45)
 scale = Vector2(0.5, 0.5)
-script = ExtResource("18_2cbcq")
 
 [node name="heartcrystal3" parent="." unique_id=783711132 instance=ExtResource("17_x2xxo")]
 position = Vector2(173, 290)
 scale = Vector2(0.5, 0.5)
-script = ExtResource("18_2cbcq")
 
 [node name="Back" type="TextureButton" parent="." unique_id=92732112]
 anchors_preset = -1
@@ -27202,12 +27197,10 @@ texture_normal = ExtResource("22_tr1x6")
 ignore_texture_size = true
 stretch_mode = 0
 
-[ext_resource type="PackedScene" uid="uid://6f282jlcvkhe" path="res://scenes/petunjuk_popup.tscn" id="23_d5akn"]
-[ext_resource type="AudioStream" uid="uid://c6ue3u1k2uufx" path="res://assets/audio/click button.mp3.ogg" id="24_audio"]
-
-
 [node name="SfxBack" type="AudioStreamPlayer2D" parent="." unique_id=771836724]
 stream = ExtResource("24_audio")
+
+[node name="PetunjukPopup" parent="." unique_id=773686250 instance=ExtResource("23_d5akn")]
 
 [connection signal="pressed" from="QuizLayer/QuizPopup/CloseButton" to="QuizLayer/QuizPopup" method="_on_close_button_pressed"]
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
