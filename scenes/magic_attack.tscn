@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://csrcwnhplmhx7" path="res://scripts/magic_attack.gd" id="1_fa2u4"]
 [ext_resource type="Texture2D" uid="uid://c11qvwfl7o3ae" path="res://assets/Water Spell/PNG/Water Spell_Frame_01.png" id="2_abq6t"]
+[ext_resource type="AudioStream" uid="uid://dj2k1b8bfyww3" path="res://assets/audio/spawn player.mp3.ogg" id="2_h20nu"]
 [ext_resource type="Texture2D" uid="uid://ca7n6xtvo5xwv" path="res://assets/Water Spell/PNG/Water Spell_Frame_02.png" id="3_h20nu"]
 [ext_resource type="Texture2D" uid="uid://dpihr7nbjkhho" path="res://assets/Water Spell/PNG/Water Spell_Frame_03.png" id="4_6g860"]
 [ext_resource type="Texture2D" uid="uid://ry05ehbwipdj" path="res://assets/Water Spell/PNG/Water Spell_Frame_04.png" id="5_b1pl6"]
@@ -72,6 +73,7 @@ radius = 6.0
 [node name="MagicAttack" type="Area2D" unique_id=1812388420]
 collision_mask = 5
 script = ExtResource("1_fa2u4")
+pickup_sound = ExtResource("2_h20nu")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1769715249]
 rotation = 3.1415927
@@ -84,3 +86,5 @@ frame_progress = 0.43933156
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=639688674]
 position = Vector2(6, 0)
 shape = SubResource("CircleShape2D_ql73s")
+
+[node name="SfxSpawn" type="AudioStreamPlayer2D" parent="." unique_id=2134336535]

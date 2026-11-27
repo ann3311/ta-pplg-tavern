@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://mtmpj7uqhnnm" path="res://assets/Chibi Skeleton Witch Attack Sprite Sheet.png" id="1_luq1j"]
 [ext_resource type="Texture2D" uid="uid://cer4xusd186pk" path="res://assets/Chibi Skeleton Witch Sprite Sheet.png" id="2_tq7n6"]
+[ext_resource type="AudioStream" uid="uid://v8204fcnn3ov" path="res://assets/audio/suara serangan pedang.mp3.ogg" id="3_tq7n6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vw3q3"]
 atlas = ExtResource("1_luq1j")
@@ -292,3 +293,6 @@ collision_mask = 7
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1073859708]
 position = Vector2(86.5, 113.75)
 shape = SubResource("RectangleShape2D_vw3q3")
+
+[node name="SfxAttack" type="AudioStreamPlayer2D" parent="." unique_id=724069606]
+stream = ExtResource("3_tq7n6")

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dli3bhrr5liij" path="res://assets/Pixel Tech Adventurer Sprite Sheet.png" id="1_p0vlq"]
 [ext_resource type="Script" uid="uid://cvceatykio67x" path="res://scripts/player.gd" id="1_v6fml"]
+[ext_resource type="AudioStream" uid="uid://dvp1wa02so01f" path="res://assets/audio/player kena damage.mp3.ogg" id="3_3li8b"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v6fml"]
 atlas = ExtResource("1_p0vlq")
@@ -269,3 +270,6 @@ position = Vector2(148.5, 57)
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="AttackPoint" type="Marker2D" parent="." unique_id=34706764 groups=["player"]]
+
+[node name="SfxDamage" type="AudioStreamPlayer2D" parent="." unique_id=1425426427]
+stream = ExtResource("3_3li8b")

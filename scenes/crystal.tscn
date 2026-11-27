@@ -2,11 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://deqjbk0r8d07f" path="res://assets/crystal.png" id="1_0mmd5"]
 [ext_resource type="Script" uid="uid://c6xu1pmx7hren" path="res://scripts/crystal.gd" id="1_t4dcj"]
+[ext_resource type="AudioStream" uid="uid://d2li4itwpobid" path="res://assets/audio/ambil koin.mp3.ogg" id="2_g5hse"]
 
 [node name="Area2D" type="Area2D" unique_id=1425924889]
 collision_layer = 8
 collision_mask = 15
 script = ExtResource("1_t4dcj")
+pickup_sound = ExtResource("2_g5hse")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1803108020]
 position = Vector2(-1.000001, 0.9999981)

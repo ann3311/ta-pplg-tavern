@@ -9,7 +9,7 @@
 [ext_resource type="FontFile" uid="uid://bdkggp3nixh05" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="7_mgwij"]
 [ext_resource type="Texture2D" uid="uid://cyeqspamjvux5" path="res://assets/button_back.png" id="8_e46dr"]
 [ext_resource type="AudioStream" uid="uid://c6ue3u1k2uufx" path="res://assets/audio/click button.mp3.ogg" id="9_wdjd7"]
-[ext_resource type="AudioStream" uid="uid://c342xrrmsppwd" path="res://assets/audio/select foto about.mp3.ogg" id="10_r8dfx"]
+[ext_resource type="AudioStream" uid="uid://mq0n26ug6qai" path="res://assets/audio/click classic.ogg" id="10_wdjd7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ylmpx"]
 atlas = ExtResource("2_lloox")
@@ -461,7 +461,7 @@ stretch_mode = 0
 stream = ExtResource("9_wdjd7")
 
 [node name="SfxAvatar" type="AudioStreamPlayer2D" parent="." unique_id=1736393850]
-stream = ExtResource("10_r8dfx")
+stream = ExtResource("10_wdjd7")
 
 [connection signal="pressed" from="CharacterContainer/AngelButton" to="." method="_on_angel_button_pressed"]
 [connection signal="pressed" from="CharacterContainer/FirdaButton" to="." method="_on_firda_button_pressed"]

@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://d1xcxbimaatf7" path="res://assets/next button.png" id="9_afw84"]
 [ext_resource type="FontFile" uid="uid://cnki1wj6ybm3w" path="res://assets/fonts/Poppins-Light.ttf" id="10_uf8k0"]
 [ext_resource type="FontFile" uid="uid://b0dtwqrvqfqom" path="res://assets/fonts/Poppins-Bold.ttf" id="11_n7idy"]
+[ext_resource type="AudioStream" uid="uid://c6ue3u1k2uufx" path="res://assets/audio/click button.mp3.ogg" id="12_yoq53"]
+[ext_resource type="AudioStream" uid="uid://c88shr60g551p" path="res://assets/audio/select level.mp3.ogg" id="13_wa6dx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_afw84"]
 bg_color = Color(0.86089396, 0, 0.11647669, 1)
@@ -179,6 +181,15 @@ theme_override_fonts/font = ExtResource("11_n7idy")
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="SfxBack" type="AudioStreamPlayer2D" parent="." unique_id=1410213887]
+stream = ExtResource("12_yoq53")
+
+[node name="SfxSelect" type="AudioStreamPlayer2D" parent="." unique_id=467802993]
+stream = ExtResource("13_wa6dx")
+
+[node name="SfxNext" type="AudioStreamPlayer2D" parent="." unique_id=2141686498]
+stream = ExtResource("12_yoq53")
 
 [connection signal="gui_input" from="Easy" to="." method="_on_easy_gui_input"]
 [connection signal="gui_input" from="Medium" to="." method="_on_medium_gui_input"]

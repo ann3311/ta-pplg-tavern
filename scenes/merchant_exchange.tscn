@@ -11,8 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://ik8e16f4lxyc" path="res://assets/tab_coins_off.png" id="8_gtq5b"]
 [ext_resource type="Texture2D" uid="uid://dm60mtasw4inq" path="res://assets/tab_coins_on.png" id="9_whjvx"]
 [ext_resource type="Texture2D" uid="uid://cd62sieo8f5y3" path="res://assets/Panel Hadiah Koin dan Energi.png" id="10_t4fgp"]
+[ext_resource type="AudioStream" uid="uid://mq0n26ug6qai" path="res://assets/audio/click classic.ogg" id="12_qgq4s"]
 
 [sub_resource type="SystemFont" id="SystemFont_xrivr"]
+subpixel_positioning = 0
 
 [node name="MerchantExchange" type="CanvasLayer" unique_id=1400235287]
 process_mode = 3
@@ -210,3 +212,6 @@ offset_right = 534.0
 offset_bottom = 319.0
 theme_override_font_sizes/font_size = 9
 text = "0"
+
+[node name="SfxTukar" type="AudioStreamPlayer2D" parent="." unique_id=749556230]
+stream = ExtResource("12_qgq4s")

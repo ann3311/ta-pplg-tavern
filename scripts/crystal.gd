@@ -1,5 +1,6 @@
 extends Area2D
 class_name Crystal # <-- Nama class beda dengan Coin
+@export var pickup_sound: AudioStream
 
 # Variabel static khusus crystal
 static var total_crystal: int = 0 
@@ -15,5 +16,6 @@ func _on_body_entered(body: Node2D) -> void:
 	
 	Crystal.total_crystal += 1
 	print("Ambil Crystal! Total: ", Crystal.total_crystal)
-	
+	Sfx.play(get_tree(), pickup_sound)
+
 	queue_free()

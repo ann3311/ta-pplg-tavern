@@ -10,6 +10,7 @@
 [ext_resource type="FontFile" uid="uid://bdkggp3nixh05" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="8_oiacb"]
 [ext_resource type="Texture2D" uid="uid://6xv8w5u0o0k5" path="res://assets/Pixel Art Tavernkeeper Sprite Sheet.png" id="9_he5lq"]
 [ext_resource type="Script" uid="uid://cg2dvehdokljw" path="res://scripts/exit_door.gd" id="10_oiacb"]
+[ext_resource type="AudioStream" uid="uid://mq0n26ug6qai" path="res://assets/audio/click classic.ogg" id="11_1c6lq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1octt"]
 texture = ExtResource("1_lcs0l")
@@ -39384,6 +39385,10 @@ offset_right = 48.5
 offset_bottom = 22.0
 grow_horizontal = 2
 grow_vertical = 0
+
+[node name="NextSound" type="AudioStreamPlayer2D" parent="UI/DialoguePanel" unique_id=1267126672]
+position = Vector2(-100, -215)
+stream = ExtResource("11_1c6lq")
 
 [node name="KeeperPotrait" type="Sprite2D" parent="UI" unique_id=1474081650]
 position = Vector2(115, 274)
